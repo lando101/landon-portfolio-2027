@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Skill bundles are third-party tooling, not project code.
+    ".agents/**",
   ]),
 ]);
 

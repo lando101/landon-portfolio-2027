@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Potted plant with a watering drop and a gentle reminder clock">
+  <rect width="800" height="450" fill="#eef0e9"/>
+  <path d="M330 290 h140 l-18 90 h-104 z" fill="#ffffff" stroke="#182420" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M400 290 v-95" fill="none" stroke="#182420" stroke-width="10" stroke-linecap="round"/>
+  <path d="M400 235 c-45 -8 -68 -42 -62 -82 c40 6 62 40 62 82 z" fill="#1e7a55"/>
+  <path d="M400 205 c45 -8 68 -42 62 -82 c-40 6 -62 40 -62 82 z" fill="#1e7a55"/>
+  <path d="M580 140 c22 34 32 50 32 66 a32 32 0 0 1 -64 0 c0 -16 10 -32 32 -66 z" fill="none" stroke="#1e7a55" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="210" cy="150" r="42" fill="#ffffff" stroke="#182420" stroke-width="10"/>
+  <path d="M210 128 v22 l16 12" fill="none" stroke="#182420" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

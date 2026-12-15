@@ -20,12 +20,10 @@ export async function POST(request: Request) {
   const next = rawNext.startsWith("/projects/") ? rawNext : "/";
 
   if (!expectedPassword || !sessionToken || !safeEquals(password, expectedPassword)) {
-    return new Response(null, {
-      status: 303,
-      headers: {
-        Location: `/unlock?error=1&next=${encodeURIComponent(next)}`,
-      },
-    });
+    return Response.json(
+      { ok: false, error: "Incorrect password. Try again." },
+      { status: 401 }
+    );
   }
 
   const jar = await cookies();
@@ -37,8 +35,5 @@ export async function POST(request: Request) {
     secure: process.env.NODE_ENV === "production",
   });
 
-  return new Response(null, {
-    status: 303,
-    headers: { Location: next },
-  });
+  return Response.json({ ok: true, next });
 }

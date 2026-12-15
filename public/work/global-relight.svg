@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Sun rising over a horizon beside an impact chart">
+  <rect width="800" height="450" fill="#eef0e9"/>
+  <line x1="80" y1="320" x2="720" y2="320" stroke="#182420" stroke-width="10" stroke-linecap="round"/>
+  <path d="M330 320 a90 90 0 0 1 180 0 z" fill="#1e7a55"/>
+  <g stroke="#1e7a55" stroke-width="10" stroke-linecap="round">
+    <line x1="420" y1="190" x2="420" y2="155"/>
+    <line x1="330" y1="230" x2="305" y2="205"/>
+    <line x1="510" y1="230" x2="535" y2="205"/>
+  </g>
+  <rect x="110" y="110" width="210" height="130" rx="16" fill="#ffffff" stroke="#182420" stroke-width="10"/>
+  <line x1="135" y1="150" x2="290" y2="150" stroke="#c9d2c6" stroke-width="10" stroke-linecap="round"/>
+  <line x1="135" y1="190" x2="240" y2="190" stroke="#c9d2c6" stroke-width="10" stroke-linecap="round"/>
+  <rect x="490" y="110" width="200" height="130" rx="16" fill="#ffffff" stroke="#182420" stroke-width="10"/>
+  <polyline points="515,210 555,175 595,192 660,145" fill="none" stroke="#1e7a55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -21,14 +21,17 @@ export default function About() {
         Hello, I&apos;m Landon.
       </h1>
       <p className="mt-6 text-lg leading-relaxed text-muted">
-        I&apos;m a Lead UX Designer in Little Rock, AR, with a passion for
-        designing web products that feel approachable, clear, and useful. I
-        believe the best design work starts with listening — to users, to
-        teammates, and to the problem itself.
+        I&apos;m a Lead UX Designer in Little Rock, AR, designing web products
+        that feel approachable, clear, and useful. I lead design for
+        government and public-service teams, and I believe the best design work
+        starts with listening — to users, to teammates, and to the problem
+        itself.
       </p>
       <p className="mt-4 leading-relaxed text-muted">
-        Placeholder bio. The full story — how I got here, what I care about,
-        and what I&apos;m looking for next — is coming soon.
+        My practice is research-first and prototype-happy: I sit with real
+        users early, wireframe in public, and test until the happy path holds
+        and the edge cases stop biting. I care about plain language, honest
+        contrast, and interfaces that respect people&apos;s time.
       </p>
 
       <section className="mt-14">
@@ -48,9 +51,13 @@ export default function About() {
       <section className="mt-14 rounded-xl border border-line bg-surface p-6">
         <p className="text-muted">
           Want the short version?{" "}
-          <Link href="/resume" className="font-medium text-accent hover:text-accent-dark">
-            See my resume →
+          <Link
+            href="/resume"
+            className="font-medium text-accent transition hover:text-accent-dark"
+          >
+            See my resume
           </Link>
+          .
         </p>
       </section>
     </div>

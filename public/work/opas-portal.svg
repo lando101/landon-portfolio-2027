@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Three connected service steps with a person at the center">
+  <rect width="800" height="450" fill="#eef0e9"/>
+  <g stroke="#182420" stroke-width="10" stroke-linecap="round">
+    <line x1="265" y1="225" x2="330" y2="225"/>
+    <line x1="470" y1="225" x2="535" y2="225"/>
+  </g>
+  <rect x="120" y="155" width="145" height="145" rx="20" fill="#ffffff" stroke="#182420" stroke-width="10"/>
+  <line x1="150" y1="200" x2="235" y2="200" stroke="#c9d2c6" stroke-width="10" stroke-linecap="round"/>
+  <line x1="150" y1="235" x2="215" y2="235" stroke="#c9d2c6" stroke-width="10" stroke-linecap="round"/>
+  <line x1="150" y1="270" x2="235" y2="270" stroke="#c9d2c6" stroke-width="10" stroke-linecap="round"/>
+  <rect x="330" y="155" width="145" height="145" rx="20" fill="#ffffff" stroke="#182420" stroke-width="10"/>
+  <circle cx="402" cy="205" r="26" fill="#1e7a55"/>
+  <path d="M362 272 a40 40 0 0 1 81 0 z" fill="#1e7a55"/>
+  <rect x="540" y="155" width="145" height="145" rx="20" fill="#ffffff" stroke="#182420" stroke-width="10"/>
+  <path d="M585 225 l18 18 l32 -34" fill="none" stroke="#1e7a55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
