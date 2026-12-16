@@ -1,82 +1,73 @@
-/**
- * Slim index used by the home grid and the password guard.
- * Case-study content lives in each project's own page file
- * (src/app/projects/<slug>/page.tsx) as JSX, not here.
- */
+// Homepage cards and navigation. Case-study content lives in each route.
 export type Project = {
   slug: string;
   title: string;
+  registered?: boolean;
+  client: string;
   tagline: string;
-  year: string;
-  role: string;
   tags: string[];
-  /** Grouped under the home grid: civic work leads, then everything else. */
-  category: "Civic & public service" | "Other work";
-  /** 16:9 cover art in /public/work. */
   image: string;
-  /** When true, the project page requires the portfolio password to view. */
-  protected: boolean;
+  nda?: boolean;
+  protected?: boolean;
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
     slug: "aidan",
     title: "Aidan",
+    registered: true,
+    client: "StudentAid.gov Project",
     tagline:
-      "An AI assistant that helps citizens navigate government benefits without the paperwork maze.",
-    year: "2025",
-    role: "Lead UX Designer",
-    tags: ["AI", "User Research", "Accessibility"],
-    category: "Civic & public service",
-    image: "/work/aidan.svg",
-    protected: false,
+      "Federal Student Aid’s AI chatbot helps more than 10,000 people each day with common student aid questions.",
+    tags: ["Lead UX/UI Design", "UX Research", "AI", "Figma Library"],
+    image: "/work/aidan-cover.webp",
+    nda: true,
+    featured: true,
   },
   {
     slug: "sa-gov",
-    title: "SA-gw Dashboard",
+    title: "SA.gov Dashboard",
+    client: "StudentAid.gov Project",
     tagline:
-      "A service-gateway dashboard that makes agency performance visible to the people who run it.",
-    year: "2024",
-    role: "UX Designer",
-    tags: ["Dashboards", "Data Viz", "Government"],
-    category: "Civic & public service",
-    image: "/work/sa-gov.svg",
+      "The signed-in homepage for more than 40 million StudentAid.gov users, giving them a starting point for managing their federal student aid.",
+    tags: ["Lead UI/UX Design", "Brainstorming / Facilitation", "UX Research"],
+    image: "/work/dashboard-cover.webp",
+    nda: true,
     protected: true,
+    featured: true,
+  },
+  {
+    slug: "global-relight",
+    title: "Global4Sight",
+    registered: true,
+    client: "Booz Allen Project",
+    tagline:
+      "A DoD application for organizing sources, standardizing citations, and automating source packets.",
+    tags: ["Lead UX/UI Design", "UX Research", "Front-End Development"],
+    image: "/work/global4sight-cover.webp",
+    nda: true,
   },
   {
     slug: "opas-portal",
     title: "OPAS Portal",
+    client: "U.S. Government Project",
     tagline:
-      "A portal that connects older adults and their families to local care services in three clicks.",
-    year: "2023",
-    role: "Senior UX Designer",
-    tags: ["Service Design", "Government", "Accessibility"],
-    category: "Civic & public service",
-    image: "/work/opas-portal.svg",
+      "A Department of Justice application that supports more than 30 workflows and serves over 5,000 daily users.",
+    tags: ["Lead UX/UI Design", "UX Research", "Front-End Development", "Usability Testing"],
+    image: "/work/opas-cover.webp",
+    nda: true,
     protected: true,
-  },
-  {
-    slug: "global-relight",
-    title: "GlobalRelight",
-    tagline:
-      "A storytelling platform that turns clean-energy program data into stories communities act on.",
-    year: "2023",
-    role: "UX Designer",
-    tags: ["Web Design", "Storytelling", "Sustainability"],
-    category: "Other work",
-    image: "/work/global-relight.svg",
-    protected: false,
+    featured: true,
   },
   {
     slug: "confloe",
-    title: "Confloe",
+    title: "Coinfloe",
+    client: "Crypto Currency Project",
     tagline:
-      "A plant-care companion that keeps houseplants alive with gentle, timely nudges.",
-    year: "2022",
-    role: "Product Designer",
-    tags: ["Mobile", "Consumer", "Onboarding"],
-    category: "Other work",
-    image: "/work/confloe.svg",
-    protected: false,
+      "A beginner-friendly cryptocurrency dashboard that brings data from several services into one place.",
+    tags: ["UX/UI Design", "API Development", "Front-End Development"],
+    image: "/work/coinfloe-cover.webp",
+    featured: true,
   },
 ];

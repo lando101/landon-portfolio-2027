@@ -10,6 +10,10 @@
   --color-line: #e2e6de;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-funnel-display);
+  --font-funnel: var(--font-funnel-sans);
+  --font-jetbrains: var(--font-jetbrains-mono);
+  --font-brand: var(--font-inter);
 }
 
 body {

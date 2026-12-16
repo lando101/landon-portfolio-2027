@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Funnel_Display,
+  Funnel_Sans,
+  Geist,
+  Geist_Mono,
+  Inter,
+  JetBrains_Mono,
+} from "next/font/google";
 import { Nav } from "@/components/nav";
 import "./globals.css";
 
@@ -12,6 +19,29 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const funnelDisplay = Funnel_Display({
+  variable: "--font-funnel-display",
+  subsets: ["latin"],
+  weight: ["800"],
+});
+
+const funnelSans = Funnel_Sans({
+  variable: "--font-funnel-sans",
+  subsets: ["latin"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["300", "500"],
 });
 
 export const metadata: Metadata = {
@@ -27,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${funnelDisplay.variable} ${funnelSans.variable} ${jetbrainsMono.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
         <a
@@ -36,13 +66,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <header className="border-b border-line bg-surface">
-          <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-4">
-            <Link
-              href="/"
-              className="text-sm font-bold uppercase tracking-widest"
-            >
-              Landon Messmer
+        <header className="relative z-10">
+          <div className="flex h-16 w-full items-center justify-between px-6 md:px-8">
+            <Link href="/" className="font-brand text-xl leading-none">
+              <span className="font-medium text-black">LANDON</span>{" "}
+              <span className="font-light text-[rgba(92,92,92,0.83)]">UX</span>
             </Link>
             <Nav />
           </div>
