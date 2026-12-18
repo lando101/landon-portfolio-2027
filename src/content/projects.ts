@@ -27,7 +27,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sa-gov",
-    title: "SA.gov Dashboard",
+    title: "StudentAid.gov",
     client: "StudentAid.gov Project",
     tagline:
       "The signed-in homepage for more than 40 million StudentAid.gov users, giving them a starting point for managing their federal student aid.",

@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import { ProjectHero } from "@/components/project-hero";
 import { ProjectNav } from "@/components/project-nav";
@@ -5,6 +6,7 @@ import { ContactCta } from "@/components/contact-cta";
 
 export const metadata: Metadata = {
   title: "GlobalRelight",
+  robots: { index: false, follow: true }, // Pending content migration.
 };
 
 export default function GlobalRelightPage() {
@@ -49,7 +51,9 @@ export default function GlobalRelightPage() {
       </section>
 
       <aside className="mt-10 rounded-xl border border-line bg-surface p-6">
-        <p className="text-3xl font-bold text-accent">2 days → 1 week</p>
+        <p className="flex flex-wrap items-center gap-2 text-3xl font-bold text-accent">
+          2 days <span className="sr-only">to</span> <ArrowRightIcon aria-hidden size={24} /> 1 week
+        </p>
         <p className="mt-1 text-sm text-muted">
           program renewal prep, once partners could start from the data
         </p>

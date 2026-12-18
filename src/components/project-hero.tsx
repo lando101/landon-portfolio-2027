@@ -1,3 +1,4 @@
+import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { TagChip } from "./tag-chip";
@@ -24,9 +25,9 @@ export function ProjectHero({
     <header className="mt-6">
       <Link
         href="/#work"
-        className="text-sm text-muted transition hover:text-ink"
+        className="inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-ink"
       >
-        ← Back to work
+        <ArrowLeftIcon aria-hidden size={16} /> Back to work
       </Link>
       <div className="mt-6 flex flex-wrap items-center gap-2">
         <span className="font-mono text-xs text-muted">{year}</span>

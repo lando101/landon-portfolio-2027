@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+:root {
+  --site-header-height: 4rem;
+}
+
 @theme {
   --color-paper: #f5f6f2;
   --color-surface: #ffffff;
@@ -16,8 +20,12 @@
   --font-brand: var(--font-inter);
 }
 
-body {
+html {
   background: var(--color-paper);
+}
+
+body {
+  background: linear-gradient(180deg, var(--color-paper) 10%, #f8f9f6 55%, #fcfdfb 100%);
   color: var(--color-ink);
 }
 
@@ -42,6 +50,7 @@ p {
   .no-print {
     display: none !important;
   }
+  html,
   body {
     background: #ffffff;
   }

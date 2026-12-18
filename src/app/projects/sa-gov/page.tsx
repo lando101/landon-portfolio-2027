@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { isUnlocked } from "@/lib/auth";
@@ -9,7 +10,8 @@ import { ContactCta } from "@/components/contact-cta";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "SA-gw Dashboard",
+  title: "StudentAid.gov",
+  robots: { index: false, follow: true },
 };
 
 export default async function SaGovPage() {
@@ -20,19 +22,19 @@ export default async function SaGovPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-6 py-16">
       <ProjectHero
-        title="SA-gw Dashboard"
+        title="StudentAid.gov"
         tagline="A service-gateway dashboard that makes agency performance visible to the people who run it."
         year="2024"
         role="UX Designer"
         tags={["Dashboards", "Data Viz", "Government"]}
         image="/work/sa-gov.svg"
-        imageAlt="Cover artwork for SA-gw Dashboard"
+        imageAlt="Cover artwork for StudentAid.gov"
       />
 
       <section className="mt-12">
         <h2 className="text-2xl font-bold tracking-tight">Overview</h2>
         <p className="mt-3 leading-relaxed text-muted">
-          SA-gw Dashboard is the single view agency leaders use to see service
+          The dashboard is the single view agency leaders use to see service
           levels across state programs — request volume, wait times, and
           staffing load — without reconciling five spreadsheets.
         </p>
@@ -40,12 +42,21 @@ export default async function SaGovPage() {
 
       <section className="mt-10 grid gap-4 sm:grid-cols-3">
         {[
-          ["2 days → ½ day", "weekly reporting after launch"],
-          ["5 → 1", "data exports replaced by one source"],
-          ["1 slide", "the dashboard that opens the leadership review"],
-        ].map(([stat, label]) => (
+          { stat: "2 days", result: "½ day", label: "weekly reporting after launch" },
+          { stat: "5", result: "1", label: "data exports replaced by one source" },
+          { stat: "1 slide", label: "the dashboard that opens the leadership review" },
+        ].map(({ stat, result, label }) => (
           <div key={label} className="rounded-xl border border-line bg-surface p-5">
-            <p className="text-xl font-bold text-accent">{stat}</p>
+            <p className="flex flex-wrap items-center gap-1.5 text-xl font-bold text-accent">
+              {stat}
+              {result && (
+                <>
+                  <span className="sr-only"> to </span>
+                  <ArrowRightIcon aria-hidden size={18} />
+                  {result}
+                </>
+              )}
+            </p>
             <p className="mt-1 text-sm text-muted">{label}</p>
           </div>
         ))}
@@ -78,7 +89,7 @@ export default async function SaGovPage() {
         <ContactCta
           heading="Like this?"
           body="If this dashboard resembles what you're building, I'd love to talk."
-          subject="About SA-gw Dashboard"
+          subject="About StudentAid.gov"
         />
       </div>
     </div>

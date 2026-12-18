@@ -14,11 +14,6 @@
   letter-spacing: 0.08em;
 }
 
-.kicker span {
-  font-size: 22px;
-  line-height: 1;
-}
-
 .heading {
   max-width: 460px;
   margin: 56px auto 36px;
@@ -68,6 +63,17 @@
   padding-inline: calc(var(--gap) / 2);
 }
 
+.spotlight:global(.spotlight-card) {
+  border-radius: 18px;
+  opacity: 0.24;
+  scale: 0.94;
+}
+
+.slide[data-active="true"] .spotlight {
+  opacity: 1;
+  scale: 1;
+}
+
 .card {
   display: flex;
   width: 100%;
@@ -78,13 +84,6 @@
   border-radius: 18px;
   background: #fff;
   color: #27272a;
-  opacity: 0.24;
-  scale: 0.94;
-}
-
-.slide[data-active="true"] .card {
-  opacity: 1;
-  scale: 1;
 }
 
 .media {
@@ -133,11 +132,6 @@
 .play:hover .playIcon,
 .play:focus-visible .playIcon {
   background: #c71c1c;
-}
-
-.playIcon svg {
-  width: 26px;
-  height: 26px;
 }
 
 .copy {
@@ -230,11 +224,6 @@
   background: #27272a;
 }
 
-.arrows svg {
-  width: 24px;
-  height: 24px;
-}
-
 .dots {
   display: flex;
   justify-content: center;
@@ -282,7 +271,7 @@
     max-width: calc(4 * var(--max-card-width) + 3 * var(--gap));
   }
 
-  .slide[data-next="true"] .card {
+  .slide[data-next="true"] .spotlight {
     opacity: 1;
     scale: 1;
   }
@@ -320,7 +309,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .card {
+  .spotlight {
     transition: scale 300ms ease, opacity 300ms ease;
   }
 

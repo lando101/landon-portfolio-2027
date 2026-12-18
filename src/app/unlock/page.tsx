@@ -3,6 +3,7 @@ import { UnlockForm } from "@/components/unlock-form";
 
 export const metadata: Metadata = {
   title: "Protected project",
+  robots: { index: false, follow: true },
 };
 
 // Renders at request time: reads searchParams for the redirect target.

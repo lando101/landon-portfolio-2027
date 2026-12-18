@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About",
+  robots: { index: false, follow: true }, // Pending content migration.
 };
 
 const skills = [

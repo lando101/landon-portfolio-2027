@@ -1,0 +1,23 @@
+.inner,
+.spotlight:global(.spotlight-card) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.spotlight:global(.spotlight-card) {
+  padding: 0;
+  box-shadow: var(--project-card-shadow, none);
+}
+
+.spotlight :global(.spotlight-card__border) {
+  display: none;
+}
+
+.spotlight :global(.spotlight-card__light) {
+  z-index: 1;
+}
+
+.spotlight :global(.spotlight-card__edge) {
+  z-index: 2;
+  padding: 2px;
+}

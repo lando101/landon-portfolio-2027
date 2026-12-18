@@ -3,6 +3,7 @@ import { PrintButton } from "@/components/print-button";
 
 export const metadata: Metadata = {
   title: "Resume",
+  robots: { index: false, follow: true }, // Pending content migration.
 };
 
 const experience = [

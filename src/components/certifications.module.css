@@ -1,0 +1,325 @@
+.section {
+  width: 100%;
+  max-width: 1244px;
+  margin-inline: auto;
+  padding: 40px 16px 72px;
+  scroll-margin-top: 24px;
+}
+
+.heading {
+  color: #18181b;
+  font-size: clamp(32px, 4.5vw, 46px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  margin: 16px auto 0;
+  color: #6b7280;
+  font-size: clamp(18px, 2.4vw, 24px);
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: wrap;
+}
+
+.highlight {
+  --highlight-height: 86%;
+
+  padding: 0.04em 0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background-color: transparent;
+  background-image: linear-gradient(#fef08a, #fef08a);
+  background-position: left 65%;
+  background-repeat: no-repeat;
+  background-size: 100% var(--highlight-height);
+  color: #3f3f46;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .highlight {
+    background-size: 0% var(--highlight-height);
+  }
+
+  .subtitle[data-highlighted="true"] .highlight {
+    animation: highlightSwipe 650ms cubic-bezier(0.45, 0, 0.2, 1) 200ms both;
+  }
+}
+
+@keyframes highlightSwipe {
+  from { background-size: 0% var(--highlight-height); }
+  to { background-size: 100% var(--highlight-height); }
+}
+
+.carouselGroup {
+  margin: 28px auto 0;
+  max-width: 1120px;
+}
+
+@media (scripting: enabled) {
+  .carousel[data-ready="false"] {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel[data-ready="true"] {
+    animation: carouselReveal 350ms ease-out both;
+  }
+}
+
+@keyframes carouselReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.viewport {
+  --card-width: clamp(226px, calc(75vw - 20px), 272px);
+  --slide-gap: 64px;
+  --slide-width: calc(var(--card-width) + var(--slide-gap));
+  --edge-fade: clamp(24px, 6%, 68px);
+
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--edge-fade),
+    #000 calc(100% - var(--edge-fade)),
+    transparent
+  );
+}
+
+.viewport[data-dragging="true"],
+.viewport[data-dragging="true"] .card {
+  cursor: grabbing;
+}
+
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--slide-width);
+  align-items: stretch;
+  padding-block: 16px 90px;
+  transform: translateX(calc((100% - var(--slide-width)) / 2));
+  touch-action: pan-y pinch-zoom;
+}
+
+.slide {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  padding-inline: calc(var(--slide-gap) / 2);
+}
+
+.slide[data-active="true"] {
+  z-index: 1;
+}
+
+.arcCard {
+  display: flex;
+  width: 100%;
+  transform: translateY(var(--arc-drop, 0px)) rotate(var(--arc-rotation, 0deg)) scale(var(--arc-scale, 1));
+  opacity: var(--arc-opacity, 1);
+  transform-origin: center center;
+}
+
+.magnetInner {
+  display: flex;
+  width: 100%;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  min-height: 392px;
+  padding: 24px 18px 22px;
+  border: 1px solid #e4e4e7;
+  border-radius: 18px;
+  background: #fff;
+  color: #27272a;
+  cursor: pointer;
+  text-align: center;
+  user-select: none;
+}
+
+.card:hover {
+  border-color: #d4d4d8;
+}
+
+.foil {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.foil :global(.holo-card) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .foil {
+    opacity: 0.85;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .viewport[data-dragging="false"] .card:hover .foil {
+    opacity: 1;
+  }
+}
+
+.viewport[data-dragging="true"] .foil {
+  pointer-events: none;
+}
+
+.badge,
+.copy {
+  position: relative;
+  pointer-events: none;
+}
+
+.copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 8px;
+}
+
+.title {
+  display: grid;
+  min-height: 2.4em;
+  place-items: center;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.description {
+  color: #62626b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.year {
+  margin-top: auto;
+  padding-top: 4px;
+  color: #71717a;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.badge {
+  position: relative;
+  flex-shrink: 0;
+  width: min(100%, 196px);
+  height: 132px;
+}
+
+.badge img {
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.arrow {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #e4e4e7;
+  border-radius: 50%;
+  background: #fff;
+  color: #27272a;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.arrow:hover {
+  border-color: #d4d4d8;
+  background: #f4f4f5;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+}
+
+.dots button {
+  display: grid;
+  width: 24px;
+  height: 28px;
+  place-items: center;
+  cursor: pointer;
+}
+
+.dots button::after {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a1a1aa;
+  content: "";
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.dots button[aria-current="true"]::after {
+  transform: scale(1.3);
+  background: #18181b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcCard {
+    transform: none;
+  }
+
+  .arrow,
+  .dots button::after {
+    transition: none;
+  }
+}
+
+@media (min-width: 810px) {
+  .section {
+    max-width: 1244px;
+    padding: 48px 24px 80px;
+  }
+
+  .carouselGroup {
+    margin-top: 48px;
+  }
+
+  .card {
+    min-height: 380px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .description {
+    font-size: 15px;
+  }
+}

@@ -10,6 +10,7 @@ export const instant = false;
 
 export const metadata: Metadata = {
   title: "OPAS Portal",
+  robots: { index: false, follow: true },
 };
 
 const steps = [
@@ -80,7 +81,7 @@ export default async function OpasPortalPage() {
       </section>
 
       <ProjectNav
-        prev={{ slug: "sa-gov", title: "SA-gw Dashboard" }}
+        prev={{ slug: "sa-gov", title: "StudentAid.gov" }}
         next={{ slug: "global-relight", title: "GlobalRelight" }}
       />
 

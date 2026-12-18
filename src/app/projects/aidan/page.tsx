@@ -5,6 +5,7 @@ import { ContactCta } from "@/components/contact-cta";
 
 export const metadata: Metadata = {
   title: "Aidan",
+  robots: { index: false, follow: true }, // Pending content migration.
 };
 
 export default function AidanPage() {
@@ -66,7 +67,7 @@ export default function AidanPage() {
         </p>
       </aside>
 
-      <ProjectNav next={{ slug: "sa-gov", title: "SA-gw Dashboard" }} />
+      <ProjectNav next={{ slug: "sa-gov", title: "StudentAid.gov" }} />
 
       <div className="mt-12">
         <ContactCta

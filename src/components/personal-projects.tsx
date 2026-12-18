@@ -1,8 +1,19 @@
 "use client";
 
+import {
+  ArrowDownIcon,
+  ArrowUpRightIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  MapPinIcon,
+  PlayIcon,
+  YoutubeLogoIcon,
+} from "@phosphor-icons/react";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { ProjectCardEffects } from "./project-card-effects";
+import { ProjectSectionHeading } from "./project-section-heading";
 import styles from "./personal-projects.module.css";
 
 const projects = [
@@ -86,12 +97,15 @@ export function PersonalProjects() {
   return (
     <section id="personal-projects" aria-labelledby="personal-projects-title" className={styles.section}>
       <p className={`${styles.kicker} font-funnel`}>
-        <span aria-hidden="true">↓</span> More cool stuff <span aria-hidden="true">↓</span>
+        <ArrowDownIcon aria-hidden size={18} /> More cool stuff <ArrowDownIcon aria-hidden size={18} />
       </p>
-      <h2 id="personal-projects-title" className={`${styles.heading} font-jetbrains`}>
-        PERSONAL PROJECTS <span className={styles.slashes}>{"//"}</span> VIDEO{" "}
-        <span className={styles.plus}>+</span> DESIGN
-      </h2>
+      <ProjectSectionHeading
+        id="personal-projects-title"
+        className={`${styles.heading} font-jetbrains`}
+        text="PERSONAL PROJECTS // VIDEO + DESIGN"
+        slashesClassName={styles.slashes}
+        plusClassName={styles.plus}
+      />
 
       <div
         className={styles.carousel}
@@ -135,70 +149,70 @@ export function PersonalProjects() {
                   aria-roledescription="slide"
                   aria-label={`${index + 1} of ${projects.length}: ${project.title}`}
                 >
-                  <article className={`${styles.card} font-funnel`}>
-                    <div className={styles.media}>
-                      {project.video ? (
-                        visible && playingVideo === project.video ? (
-                          <iframe
-                            ref={(frame) => { frame?.focus({ preventScroll: true }); }}
-                            src={`https://www.youtube-nocookie.com/embed/${project.video}?autoplay=1&playsinline=1&rel=0`}
-                            title={`${project.title} travel film on YouTube`}
-                            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                            allowFullScreen
-                          />
-                        ) : (
-                          <button
-                            type="button"
-                            className={styles.play}
-                            aria-label={`Play ${project.title}`}
-                            onClick={() => setPlayingVideo(project.video)}
-                          >
-                            {preview}
-                            <span className={styles.playIcon} aria-hidden="true">
-                              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l12-7Z" /></svg>
-                            </span>
-                          </button>
-                        )
-                      ) : (
-                        <a className={styles.designPreview} href={project.href} aria-label="View the Warzone UI Concept post on X">
-                          {preview}
-                        </a>
-                      )}
-                    </div>
-
-                    <div className={styles.copy}>
-                      <div>
-                        <h3 className={styles.title}>{project.title}</h3>
-                        <p className={styles.description}>{project.description}</p>
-                      </div>
-                      <ul className={styles.details} role="list" aria-label="Project details">
+                  <ProjectCardEffects className={styles.spotlight}>
+                    <article className={`${styles.card} font-funnel`}>
+                      <div className={styles.media}>
                         {project.video ? (
-                          <>
-                            <li><span aria-hidden="true">▶</span> YouTube</li>
-                            <li>
-                              <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
-                                <path d="M8 1a5 5 0 0 0-5 5c0 3.1 5 9 5 9s5-5.9 5-9a5 5 0 0 0-5-5Zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z" />
-                              </svg>
-                              {project.title}
-                            </li>
-                          </>
+                          visible && playingVideo === project.video ? (
+                            <iframe
+                              ref={(frame) => { frame?.focus({ preventScroll: true }); }}
+                              src={`https://www.youtube-nocookie.com/embed/${project.video}?autoplay=1&playsinline=1&rel=0`}
+                              title={`${project.title} travel film on YouTube`}
+                              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                              allowFullScreen
+                            />
+                          ) : (
+                            <button
+                              type="button"
+                              className={styles.play}
+                              aria-label={`Play ${project.title}`}
+                              onClick={() => setPlayingVideo(project.video)}
+                            >
+                              {preview}
+                              <span className={styles.playIcon} aria-hidden="true">
+                                <PlayIcon size={26} weight="fill" />
+                              </span>
+                            </button>
+                          )
                         ) : (
-                          <>
-                            <li>469k views</li>
-                            <li>4k likes</li>
-                            <li>X</li>
-                          </>
+                          <a className={styles.designPreview} href={project.href} aria-label="View the Warzone UI Concept post on X">
+                            {preview}
+                          </a>
                         )}
-                      </ul>
-                      <a
-                        className={styles.cta}
-                        href={project.video ? `https://youtu.be/${project.video}` : project.href}
-                        aria-label={project.video ? `Watch ${project.title} on YouTube` : "View the Warzone UI Concept post on X"}
-                      >
-                        {project.video ? "Watch video" : "View post"} <span aria-hidden="true">↗</span>
-                      </a>
-                    </div>
-                  </article>
+                      </div>
+
+                      <div className={styles.copy}>
+                        <div>
+                          <h3 className={styles.title}>{project.title}</h3>
+                          <p className={styles.description}>{project.description}</p>
+                        </div>
+                        <ul className={styles.details} role="list" aria-label="Project details">
+                          {project.video ? (
+                            <>
+                              <li><YoutubeLogoIcon aria-hidden weight="fill" /> YouTube</li>
+                              <li>
+                                <MapPinIcon aria-hidden weight="fill" />
+                                {project.title}
+                              </li>
+                            </>
+                          ) : (
+                            <>
+                              <li>469k views</li>
+                              <li>4k likes</li>
+                              <li>X</li>
+                            </>
+                          )}
+                        </ul>
+                        <a
+                          className={styles.cta}
+                          href={project.video ? `https://youtu.be/${project.video}` : project.href}
+                          aria-label={project.video ? `Watch ${project.title} on YouTube` : "View the Warzone UI Concept post on X"}
+                        >
+                          {project.video ? "Watch video" : "View post"} <ArrowUpRightIcon aria-hidden size={14} />
+                        </a>
+                      </div>
+                    </article>
+                  </ProjectCardEffects>
                 </div>
               );
             })}
@@ -207,14 +221,10 @@ export function PersonalProjects() {
 
         <div className={styles.arrows}>
           <button type="button" aria-label="Previous project" onClick={() => embla?.scrollPrev()}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m14 6-6 6 6 6" />
-            </svg>
+            <CaretLeftIcon aria-hidden size={24} weight="bold" />
           </button>
           <button type="button" aria-label="Next project" onClick={() => embla?.scrollNext()}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m10 6 6 6-6 6" />
-            </svg>
+            <CaretRightIcon aria-hidden size={24} weight="bold" />
           </button>
         </div>
 

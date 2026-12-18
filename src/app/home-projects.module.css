@@ -1,0 +1,47 @@
+.stack {
+  isolation: isolate;
+}
+
+.stack :global(.scroll-stack__inner) {
+  padding-inline: 0;
+}
+
+.stack .item {
+  height: auto;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.stack :global(.scroll-stack__slot):has(:focus-visible) {
+  z-index: 10 !important;
+}
+
+.disclaimer {
+  color: #62626b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 620px) {
+  .stack :global(.scroll-stack__inner) {
+    display: grid;
+    gap: 32px;
+  }
+
+  .stack :global(.scroll-stack__inner) > :not([data-stack-slot]),
+  .stack :global(.scroll-stack-card__shade) {
+    display: none;
+  }
+
+  .stack :global(.scroll-stack__slot) {
+    position: static;
+    margin-bottom: 0 !important;
+  }
+
+  .stack .item {
+    transform: none !important;
+    filter: none !important;
+    will-change: auto;
+  }
+}

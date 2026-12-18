@@ -5,6 +5,7 @@ import { ContactCta } from "@/components/contact-cta";
 
 export const metadata: Metadata = {
   title: "Confloe",
+  robots: { index: false, follow: true }, // Pending content migration.
 };
 
 export default function ConfloePage() {
