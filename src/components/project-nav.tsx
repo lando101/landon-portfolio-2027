@@ -1,5 +1,6 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
+import { projectPath, projects } from "@/content/projects";
 
 /** Shared prev/next footer nav for case-study pages. */
 export function ProjectNav({
@@ -15,7 +16,8 @@ export function ProjectNav({
     <nav className="mt-14 flex items-center justify-between gap-4 border-t border-line pt-6 text-sm font-medium">
       {prev ? (
         <Link
-          href={`/projects/${prev.slug}`}
+          href={projectPath(prev.slug)}
+          prefetch={projects.find((project) => project.slug === prev.slug)?.protected ? false : undefined}
           className="inline-flex items-center gap-1.5 text-accent transition hover:text-accent-dark"
         >
           <ArrowLeftIcon aria-hidden size={16} className="shrink-0" /> {prev.title}
@@ -25,7 +27,8 @@ export function ProjectNav({
       )}
       {next ? (
         <Link
-          href={`/projects/${next.slug}`}
+          href={projectPath(next.slug)}
+          prefetch={projects.find((project) => project.slug === next.slug)?.protected ? false : undefined}
           className="inline-flex items-center gap-1.5 text-accent transition hover:text-accent-dark"
         >
           {next.title} <ArrowRightIcon aria-hidden size={16} className="shrink-0" />

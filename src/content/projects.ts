@@ -19,8 +19,8 @@ export const projects: Project[] = [
     registered: true,
     client: "StudentAid.gov Project",
     tagline:
-      "Federal Student Aid’s AI chatbot helps more than 10,000 people each day with common student aid questions.",
-    tags: ["Lead UX/UI Design", "UX Research", "AI", "Figma Library"],
+      "Federal Student Aid’s AI chatbot helps more than 10,000 people each day find answers to common student aid questions.",
+    tags: ["Lead UX/UI Design", "UX Research", "AI", "Figma Component Library"],
     image: "/work/aidan-cover.webp",
     nda: true,
     featured: true,
@@ -30,8 +30,8 @@ export const projects: Project[] = [
     title: "StudentAid.gov",
     client: "StudentAid.gov Project",
     tagline:
-      "The signed-in homepage for more than 40 million StudentAid.gov users, giving them a starting point for managing their federal student aid.",
-    tags: ["Lead UI/UX Design", "Brainstorming / Facilitation", "UX Research"],
+      "The signed-in homepage gives more than 40 million users a central place to manage their federal student aid.",
+    tags: ["Lead UX/UI Design", "Workshop Facilitation", "UX Research"],
     image: "/work/dashboard-cover.webp",
     nda: true,
     protected: true,
@@ -43,17 +43,18 @@ export const projects: Project[] = [
     registered: true,
     client: "Booz Allen Project",
     tagline:
-      "A DoD application for organizing sources, standardizing citations, and automating source packets.",
+      "This Department of Defense application helps users organize sources, standardize citations, and automate source packets.",
     tags: ["Lead UX/UI Design", "UX Research", "Front-End Development"],
     image: "/work/global4sight-cover.webp",
     nda: true,
+    protected: true,
   },
   {
     slug: "opas-portal",
     title: "OPAS Portal",
     client: "U.S. Government Project",
     tagline:
-      "A Department of Justice application that supports more than 30 workflows and serves over 5,000 daily users.",
+      "This Department of Justice application supports more than 30 workflows and serves over 5,000 users daily.",
     tags: ["Lead UX/UI Design", "UX Research", "Front-End Development", "Usability Testing"],
     image: "/work/opas-cover.webp",
     nda: true,
@@ -63,11 +64,23 @@ export const projects: Project[] = [
   {
     slug: "confloe",
     title: "Coinfloe",
-    client: "Crypto Currency Project",
+    client: "Cryptocurrency Project",
     tagline:
-      "A beginner-friendly cryptocurrency dashboard that brings data from several services into one place.",
+      "This cryptocurrency dashboard brings data from multiple services together in a beginner-friendly interface.",
     tags: ["UX/UI Design", "API Development", "Front-End Development"],
     image: "/work/coinfloe-cover.webp",
     featured: true,
   },
 ];
+
+export function findProjectByPath(path?: string) {
+  return projects.find((project) => projectPath(project.slug) === path);
+}
+
+export function projectPath(slug: string) {
+  return `/projects/${slug}`;
+}
+
+export function projectUnlockHref(slug: string) {
+  return `/unlock?next=${encodeURIComponent(projectPath(slug))}`;
+}

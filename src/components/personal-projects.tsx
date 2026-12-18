@@ -20,37 +20,37 @@ const projects = [
   {
     slug: "puerto-rico",
     title: "Puerto Rico",
-    description: "A cinematic record of our trip to Puerto Rico.",
+    description: "A short film capturing our time in Puerto Rico.",
     video: "lzvvdEYhlIg",
   },
   {
     slug: "wyoming",
     title: "Wyoming",
-    description: "A travel film from Grand Teton and Yellowstone.",
+    description: "Exploring Grand Teton and Yellowstone through film.",
     video: "L4A3boXvxyw",
   },
   {
     slug: "utah",
     title: "Utah",
-    description: "A travel film from Canyonlands and Arches National Parks.",
+    description: "A cinematic journey through Canyonlands and Arches National Parks.",
     video: "iCwnMGTQXAI",
   },
   {
     slug: "india",
     title: "India",
-    description: "A cinematic record of our travels through southern India.",
+    description: "A personal look at our travels through southern India.",
     video: "lHmiGqDxS9E",
   },
   {
     slug: "warzone",
     title: "Warzone UI Concept",
-    description: "A Call of Duty: Warzone interface concept shared across the community.",
+    description: "My take on the Call of Duty: Warzone interface.",
     href: "https://x.com/CallofDutyComms/status/1695802815019425922/photo/1",
   },
 ];
 
 const desktopQuery = "(min-width: 810px)";
-const previewSizes = "(min-width: 1474px) 480px, (min-width: 810px) 336px, (min-width: 460px) 404px, 85vw";
+const previewSizes = "(min-width: 1208px) 502px, (min-width: 810px) calc(50vw - 102px), (min-width: 508px) 406px, 85vw";
 
 function subscribeToDesktop(onChange: () => void) {
   const media = window.matchMedia(desktopQuery);
@@ -101,7 +101,7 @@ export function PersonalProjects() {
       </p>
       <ProjectSectionHeading
         id="personal-projects-title"
-        className={`${styles.heading} font-jetbrains`}
+        className={`site-container ${styles.heading} font-jetbrains`}
         text="PERSONAL PROJECTS // VIDEO + DESIGN"
         slashesClassName={styles.slashes}
         plusClassName={styles.plus}

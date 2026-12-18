@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { isUnlocked } from "@/lib/auth";
+import { projectUnlockHref } from "@/content/projects";
 import { ProjectHero } from "@/components/project-hero";
 import { ProjectNav } from "@/components/project-nav";
 import { ContactCta } from "@/components/contact-cta";
@@ -30,7 +31,7 @@ const steps = [
 
 export default async function OpasPortalPage() {
   if (!(await isUnlocked())) {
-    redirect("/unlock?next=%2Fprojects%2Fopas-portal");
+    redirect(projectUnlockHref("opas-portal"));
   }
 
   return (

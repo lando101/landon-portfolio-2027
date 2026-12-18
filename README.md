@@ -25,13 +25,13 @@ npm run dev
 
 The site is built with Next.js (App Router) + Tailwind CSS. Content lives in `src/content/projects.ts` and each page under `src/app/`.
 
-### Password-protected projects
+### Passcode-protected projects
 
-Some project pages (`sa-gov`, `opas-portal`) require a password. The password is read from `.env.local`:
+Some project pages (`sa-gov`, `opas-portal`, `global-relight`) require a six-digit passcode. A successful unlock grants access to all protected projects during normal navigation, and the project cards reflect the session state. Refreshing the page clears the unlock session. The cookie also expires after 30 days. The passcode is read from `.env.local`:
 
 ```
-PORTFOLIO_PASSWORD=letmein2027
+PORTFOLIO_PASSWORD=<private six-digit passcode>
 PORTFOLIO_SESSION_TOKEN=<random hex string>
 ```
 
-Create a `.env.local` with those two values before running the dev server. Changing `PORTFOLIO_PASSWORD` changes the password; generating a new `PORTFOLIO_SESSION_TOKEN` invalidates existing unlocks. To protect or unprotect a project, flip its `protected` flag in `src/content/projects.ts`.
+Create a `.env.local` with those two values before running the dev server. Changing `PORTFOLIO_PASSWORD` changes the passcode; generating a new `PORTFOLIO_SESSION_TOKEN` invalidates existing unlocks. Project routes enforce access using `isUnlocked()` on the server.

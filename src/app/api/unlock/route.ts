@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { timingSafeEqual } from "node:crypto";
 import { UNLOCK_COOKIE } from "@/lib/auth";
+import { findProjectByPath } from "@/content/projects";
 
 function safeEquals(a: string, b: string): boolean {
   const left = Buffer.from(a);
@@ -17,11 +18,11 @@ export async function POST(request: Request) {
   const password = String(form.get("password") ?? "");
   const rawNext = String(form.get("next") ?? "/");
   // Only allow redirects back into project pages (no open redirects).
-  const next = rawNext.startsWith("/projects/") ? rawNext : "/";
+  const next = findProjectByPath(rawNext) ? rawNext : "/#work";
 
-  if (!expectedPassword || !sessionToken || !safeEquals(password, expectedPassword)) {
+  if (!expectedPassword || !sessionToken || !/^\d{6}$/.test(password) || !safeEquals(password, expectedPassword)) {
     return Response.json(
-      { ok: false, error: "Incorrect password. Try again." },
+      { ok: false, error: "Incorrect passcode. Try again." },
       { status: 401 }
     );
   }
@@ -36,4 +37,13 @@ export async function POST(request: Request) {
   });
 
   return Response.json({ ok: true, next });
+}
+
+export async function DELETE() {
+  const jar = await cookies();
+  const cleared = jar.has(UNLOCK_COOKIE);
+
+  if (cleared) jar.delete(UNLOCK_COOKIE);
+
+  return Response.json({ cleared });
 }

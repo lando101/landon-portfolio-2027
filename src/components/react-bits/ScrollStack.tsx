@@ -167,6 +167,11 @@ const ScrollStack = ({
 
       const viewHeight = windowed ? window.innerHeight : root.clientHeight;
       const viewTop = windowed ? 0 : root.getBoundingClientRect().top + root.clientTop;
+      const stackStyle = getComputedStyle(root);
+      const distance = parseFloat(stackStyle.getPropertyValue('--scroll-stack-item-distance'));
+      const hold = parseFloat(stackStyle.getPropertyValue('--scroll-stack-hold-distance'));
+      const spacing = Number.isFinite(distance) ? distance : settings.itemDistance;
+      const holdSpacing = Number.isFinite(hold) ? hold : settings.holdDistance;
       const stackTop = resolveOffset(settings.stackPosition, viewHeight);
       const offset = settings.itemStackDistance;
       const heights = slots.map(slot => slot.offsetHeight);
@@ -174,7 +179,7 @@ const ScrollStack = ({
       const lastPin = stackTop + (slots.length - 1) * offset;
       const padTop = windowed ? 0 : stackTop;
       const endHeight =
-        settings.holdDistance + (windowed ? 0 : Math.max(0, viewHeight - lastPin - heights[heights.length - 1]));
+        holdSpacing + (windowed ? 0 : Math.max(0, viewHeight - lastPin - heights[heights.length - 1]));
 
       let moved = write('padTop', padTop, value => {
         inner.style.paddingTop = `${value}px`;
@@ -187,10 +192,10 @@ const ScrollStack = ({
       let flow = inner.getBoundingClientRect().top - viewTop + readScroll() + padTop;
       points = heights.map((height, i) => {
         const point = flow - stackTop - i * offset;
-        flow += height + settings.itemDistance;
+        flow += height + spacing;
         return point;
       });
-      reach = Math.max(40, (heights[0] + settings.itemDistance - offset) / 2);
+      reach = Math.max(40, (heights[0] + spacing - offset) / 2);
 
       const depths = slots.map(() => 0);
       let lastCover = 0;
@@ -380,11 +385,11 @@ const ScrollStack = ({
     >
       <div ref={innerRef} className="scroll-stack__inner">
         {items.map((child, index) => {
-          const gap = itemDistance - (items.length - index) * itemStackDistance;
+          const gap = `calc(var(--scroll-stack-item-distance, ${itemDistance}px) - ${(items.length - index) * itemStackDistance}px)`;
           return (
             <Fragment key={isValidElement(child) ? (child.key ?? index) : index}>
               {index > 0 && (
-                <div aria-hidden="true" style={{ height: Math.max(0, gap), marginTop: Math.min(0, gap) }} />
+                <div aria-hidden="true" style={{ height: `max(0px, ${gap})`, marginTop: `min(0px, ${gap})` }} />
               )}
               <div
                 data-stack-slot=""

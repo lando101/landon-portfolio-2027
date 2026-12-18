@@ -1,5 +1,8 @@
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { isUnlocked } from "@/lib/auth";
+import { projectUnlockHref } from "@/content/projects";
 import { ProjectHero } from "@/components/project-hero";
 import { ProjectNav } from "@/components/project-nav";
 import { ContactCta } from "@/components/contact-cta";
@@ -9,7 +12,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true }, // Pending content migration.
 };
 
-export default function GlobalRelightPage() {
+export const instant = false;
+
+export default async function GlobalRelightPage() {
+  if (!(await isUnlocked())) {
+    redirect(projectUnlockHref("global-relight"));
+  }
+
   return (
     <div className="mx-auto w-full max-w-3xl px-6 py-16">
       <ProjectHero

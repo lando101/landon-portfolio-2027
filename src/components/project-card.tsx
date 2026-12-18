@@ -1,24 +1,41 @@
 import { ArrowRightIcon, InfoIcon, LockIcon, LockOpenIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
-import type { Project } from "@/content/projects";
+import { Suspense } from "react";
+import { projectPath, type Project } from "@/content/projects";
+import { isUnlocked } from "@/lib/auth";
 import { ProjectCardEffects } from "./project-card-effects";
 import styles from "./project-card.module.css";
+
+function AccessStatus({ id, locked }: { id: string; locked: boolean }) {
+  const AccessIcon = locked ? LockIcon : LockOpenIcon;
+
+  return (
+    <span className={styles.accessStatus}>
+      <AccessIcon aria-hidden size={20} weight="regular" />
+      <span className={styles.accessTooltip} id={id} role="tooltip">
+        {locked ? "Requires passcode to view" : "Access granted"}
+      </span>
+    </span>
+  );
+}
+
+async function ProtectedAccessStatus({ id }: { id: string }) {
+  return <AccessStatus id={id} locked={!(await isUnlocked())} />;
+}
 
 export function ProjectCard({ project }: { project: Project }) {
   const titleId = `project-${project.slug}-title`;
   const actionId = `project-${project.slug}-action`;
   const noticeId = `project-${project.slug}-notice`;
   const accessId = `project-${project.slug}-access`;
-  // Display the planned access statuses while the case-study access rules are migrated.
-  const locked = project.slug === "opas-portal" || project.slug === "global-relight";
-  const AccessIcon = locked ? LockIcon : LockOpenIcon;
 
   return (
     <article>
       <ProjectCardEffects className={styles.spotlight}>
         <Link
-          href={`/projects/${project.slug}`}
+          href={projectPath(project.slug)}
+          prefetch={project.protected ? false : undefined}
           aria-labelledby={`${actionId} ${titleId}`}
           aria-describedby={project.nda ? `${noticeId} ${accessId}` : accessId}
           className={`${styles.card} font-funnel`}
@@ -27,11 +44,11 @@ export function ProjectCard({ project }: { project: Project }) {
             <div className={styles.notice} id={noticeId}>
               <InfoIcon aria-hidden size={18} weight="regular" />
               <div>
-                <p>Under Non-Disclosure Agreement</p>
+                <p>Protected by NDA</p>
                 <p className={styles.noticeDetail}>
                   {project.protected
-                    ? "A password is required to view this case study."
-                    : "Some details are limited to protect client information."}
+                    ? "A passcode is required to view this case study."
+                    : "Certain details have been omitted to protect client confidentiality."}
                 </p>
               </div>
             </div>
@@ -53,12 +70,13 @@ export function ProjectCard({ project }: { project: Project }) {
                 <span className={styles.cta} id={actionId}>
                   View case study <ArrowRightIcon aria-hidden size={18} weight="bold" />
                 </span>
-                <span className={styles.accessStatus}>
-                  <AccessIcon aria-hidden size={20} weight="regular" />
-                  <span className={styles.accessTooltip} id={accessId} role="tooltip">
-                    {locked ? "Requires passcode to view" : "Access granted"}
-                  </span>
-                </span>
+                {project.protected ? (
+                  <Suspense fallback={<AccessStatus id={accessId} locked />}>
+                    <ProtectedAccessStatus id={accessId} />
+                  </Suspense>
+                ) : (
+                  <AccessStatus id={accessId} locked={false} />
+                )}
               </div>
             </div>
             <div className={styles.cover}>
@@ -66,7 +84,7 @@ export function ProjectCard({ project }: { project: Project }) {
                 src={project.image}
                 alt=""
                 fill
-                sizes="(min-width: 1474px) 470px, (min-width: 810px) 320px, (min-width: 460px) 396px, 100vw"
+                sizes="(min-width: 1176px) 456px, (min-width: 810px) 42vw, (min-width: 500px) 426px, 90vw"
               />
             </div>
           </div>

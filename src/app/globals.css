@@ -2,6 +2,36 @@
 
 :root {
   --site-header-height: 4rem;
+  --site-header-blur-height: 8rem;
+  --site-container-narrow: 800px;
+  --site-container-standard: 1080px;
+  --site-container-wide: 1200px;
+  --site-gutter: clamp(16px, 4vw, 48px);
+  --site-hero-size: clamp(2.625rem, 1.905rem + 2.95vw, 4.625rem);
+  --site-heading-size: clamp(1.75rem, 1.525rem + 0.925vw, 2.375rem);
+  --site-heading-weight: 600;
+  --site-subtitle-size: clamp(1.125rem, 0.99rem + 0.555vw, 1.5rem);
+  --site-subtitle-spacing: 12px;
+  --site-project-heading-size: clamp(1rem, 0.82rem + 0.74vw, 1.5rem);
+  --site-project-title-size: clamp(1.875rem, 1.695rem + 0.74vw, 2.375rem);
+  --site-button-size: clamp(1.0625rem, 0.972rem + 0.37vw, 1.3125rem);
+  --site-button-height: clamp(52px, 48.4px + 0.925vw, 62px);
+  --site-section-spacing: clamp(48px, 36.48px + 2.95vw, 80px);
+  --site-content-spacing: clamp(28px, 20.8px + 1.845vw, 48px);
+  --site-card-padding: clamp(16px, 10.24px + 1.475vw, 32px);
+}
+
+@media (width < 768px) {
+  :root {
+    --site-header-blur-height: var(--site-header-height);
+  }
+}
+
+@media (width < 640px) {
+  :root {
+    --site-subtitle-size: 1rem;
+    --site-subtitle-spacing: 8px;
+  }
 }
 
 @theme {
@@ -27,6 +57,21 @@ html {
 body {
   background: linear-gradient(180deg, var(--color-paper) 10%, #f8f9f6 55%, #fcfdfb 100%);
   color: var(--color-ink);
+}
+
+.site-container {
+  --site-container-size: var(--site-container-standard);
+
+  width: min(var(--site-container-size), calc(100% - 2 * var(--site-gutter)));
+  margin-inline: auto;
+}
+
+.site-container-narrow {
+  --site-container-size: var(--site-container-narrow);
+}
+
+.site-container-wide {
+  --site-container-size: var(--site-container-wide);
 }
 
 h1,

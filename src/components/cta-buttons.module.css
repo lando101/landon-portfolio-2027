@@ -1,13 +1,14 @@
 .primary,
 .secondary {
   display: inline-flex;
-  min-height: 52px;
+  min-height: var(--site-button-height);
+  width: var(--cta-button-width, max-content);
   max-width: 100%;
   align-items: center;
   justify-content: center;
   border-radius: 100px;
-  padding: 14px 18px;
-  font-size: 17px;
+  padding: clamp(14px, 13.28px + 0.185vw, 16px) clamp(18px, 16.56px + 0.37vw, 22px);
+  font-size: var(--site-button-size);
   font-weight: 500;
   line-height: 1;
 }
@@ -25,8 +26,7 @@
 .primary {
   --contact-ink: #6ee7b7;
 
-  min-width: 220px;
-  width: max-content;
+  min-width: clamp(220px, 206.68px + 3.415vw, 257px);
   gap: 10px;
   color: var(--contact-ink);
 }
@@ -45,8 +45,7 @@
 }
 
 .secondary {
-  min-width: 132px;
-  width: max-content;
+  min-width: clamp(132px, 121.92px + 2.585vw, 160px);
   border: 1px solid rgb(0 0 0 / 11%);
   background-color: rgb(201 201 201 / 16%);
   color: rgb(0 0 0 / 59%);
@@ -55,27 +54,4 @@
 
 .secondary:not(:disabled):hover {
   background-color: rgb(201 201 201 / 32%);
-}
-
-@media (min-width: 810px) {
-  .primary {
-    min-width: 228px;
-  }
-}
-
-@media (min-width: 1474px) {
-  .primary,
-  .secondary {
-    min-height: 62px;
-    padding: 19px 22px;
-    font-size: 21px;
-  }
-
-  .primary {
-    min-width: 257px;
-  }
-
-  .secondary {
-    min-width: 160px;
-  }
 }

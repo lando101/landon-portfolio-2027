@@ -119,7 +119,7 @@ export function TestimonialDisclosure({ children }: { children: ReactNode }) {
           aria-controls="testimonials-feedback"
           onClick={toggleExpanded}
         >
-          {expanded ? "View less" : "View all"}
+          {expanded ? "Show fewer" : "View all testimonials"}
           <CaretDownIcon aria-hidden size={16} weight="bold" className={styles.chevron} />
         </button>
       </div>

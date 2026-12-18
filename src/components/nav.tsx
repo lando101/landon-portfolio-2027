@@ -4,12 +4,13 @@ import { ListIcon, XIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { projects } from "@/content/projects";
+import { projectPath, projects } from "@/content/projects";
+import { contactEmail } from "@/lib/site";
 import GlideSelect from "./react-bits/GlideSelect";
 
 const featured = projects
   .filter((project) => project.featured)
-  .map(({ slug, title }) => ({ value: `/projects/${slug}`, label: title }));
+  .map(({ slug, title }) => ({ value: projectPath(slug), label: title }));
 
 const navLinkClass =
   "font-funnel text-base font-medium text-black transition hover:text-[#0088ff]";
@@ -88,9 +89,9 @@ function NavMenu({ pathname }: { pathname: string }) {
           aria-current={pathname === "/about" ? "page" : undefined}
           className={navLinkClass}
         >
-          About Me
+          About me
         </Link>
-        <a href="mailto:hello@landonux.design" className={navLinkClass}>
+        <a href={`mailto:${contactEmail}`} className={navLinkClass}>
           Contact
         </a>
       </div>
@@ -119,9 +120,9 @@ function NavMenu({ pathname }: { pathname: string }) {
             aria-current={pathname === "/about" ? "page" : undefined}
             className={mobileLinkClass}
           >
-            About Me
+            About me
           </Link>
-          <a href="mailto:hello@landonux.design" className={mobileLinkClass}>
+          <a href={`mailto:${contactEmail}`} className={mobileLinkClass}>
             Contact
           </a>
         </div>

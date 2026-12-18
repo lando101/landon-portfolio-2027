@@ -2,7 +2,7 @@ import { EnvelopeSimpleIcon, GithubLogoIcon, LinkedinLogoIcon } from "@phosphor-
 import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/content/projects";
-import { siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site";
+import { contactEmail, siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site";
 import { ProjectCard } from "@/components/project-card";
 import { Certifications } from "@/components/certifications";
 import { ButtonMagnet, ContactButton } from "@/components/contact-button";
@@ -90,7 +90,7 @@ export default function Home() {
       >
         <GithubLogoIcon aria-hidden size={20} weight="regular" />
       </a>
-      <a href="mailto:landon.messmerjmu@gmail.com" aria-label="Email Landon Messmer">
+      <a href={`mailto:${contactEmail}`} aria-label="Email Landon Messmer">
         <EnvelopeSimpleIcon aria-hidden size={20} weight="regular" />
       </a>
     </div>
@@ -124,7 +124,7 @@ export default function Home() {
             dpr={1}
           />
         </div>
-        <div className={styles.inner}>
+        <div className={`site-container ${styles.inner}`}>
           <div className={styles.copy}>
             <AnimatedContent
               distance={28}
@@ -135,7 +135,7 @@ export default function Home() {
               once
             >
               <p className={`${styles.eyebrow} font-jetbrains`}>
-                Landon Messmer <span className="text-[#10b981]">{"//"}</span> Lead UX Designer
+                Landon Messmer <span className="text-accent">{"//"}</span> Lead UX Designer<span className={styles.extendedRole}> &amp; Front-End Engineer</span>
               </p>
               <h1 id="home-hero-title" className={`${styles.headline} font-display`} aria-label={heroHeadline}>
                 <span className={styles.headlineFallback} aria-hidden="true">{heroHeadline}</span>
@@ -146,7 +146,7 @@ export default function Home() {
                   typingSpeed={45}
                   initialDelay={220}
                   cursorStyle="underscore"
-                  cursorColor="#1e7a55"
+                  cursorColor="var(--color-accent)"
                   cursorBlinkDuration={0.65}
                   cursorBlinkCount={3}
                   loop={false}
@@ -171,7 +171,7 @@ export default function Home() {
               <ContactButton label="Let's build together" />
               <ButtonMagnet>
                 <Link href="/about" className={buttonStyles.secondary}>
-                  About Me
+                  About me
                 </Link>
               </ButtonMagnet>
             </AnimatedContent>
@@ -212,13 +212,13 @@ export default function Home() {
       <section
         id="work"
         aria-labelledby="work-title"
-        className="mx-auto flex w-full max-w-[460px] scroll-mt-5 flex-col gap-8 px-4 pb-16 pt-8 min-[810px]:max-w-[848px] min-[810px]:px-6 min-[1474px]:max-w-[1196px] min-[1474px]:gap-12 min-[1474px]:px-12 min-[1474px]:pt-16"
+        className={`site-container ${projectStyles.section} flex scroll-mt-5 flex-col`}
       >
         <ProjectSectionHeading
           id="work-title"
-          className="font-jetbrains text-[14px] font-normal leading-snug text-[#4b5563] min-[810px]:text-[16px] min-[1474px]:text-[22px]"
-          text="AVAILABLE PROJECTS // FEDERAL + COMMERCIAL"
-          slashesClassName="text-[#10b981]"
+          className={`${projectStyles.heading} font-jetbrains font-medium leading-snug text-[#3f3f46]`}
+          text="SELECTED PROJECTS // FEDERAL + COMMERCIAL"
+          slashesClassName="text-accent"
           plusClassName="text-[#71717a]"
         />
         <ScrollStack
@@ -241,18 +241,18 @@ export default function Home() {
           ))}
         </ScrollStack>
         <p className={`${projectStyles.disclaimer} font-funnel`}>
-          Case studies, artifacts, and images shown here have been recreated for this portfolio.
-          Product names and certain details in some case studies have been modified to protect client confidentiality.
+          Case studies, design artifacts, and images have been recreated for this portfolio.
+          Some product names and details have been changed to protect client confidentiality.
         </p>
       </section>
-
-      <PersonalProjects />
 
       <Testimonials />
 
       <Experience />
 
       <Certifications />
+
+      <PersonalProjects />
 
       <JoinForces />
     </>

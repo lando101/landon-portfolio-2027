@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   isolation: isolate;
-  padding: 48px 24px;
+  padding-block: var(--site-section-spacing);
 }
 
 .backdrop {
@@ -25,7 +25,6 @@
   position: relative;
   display: flex;
   justify-content: center;
-  margin-inline: auto;
 }
 
 .copy {
@@ -36,20 +35,30 @@
 
 .eyebrow {
   color: #374151;
-  font-size: 12px;
+  font-size: clamp(0.75rem, 0.66rem + 0.37vw, 1rem);
   line-height: 1.2;
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
+.extendedRole {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .extendedRole {
+    display: inline;
+  }
+}
+
 .headline {
   position: relative;
-  margin-top: 10px;
-  color: rgb(0 0 0 / 86%);
-  font-size: 42px;
+  margin-top: clamp(10px, 7.84px + 0.555vw, 16px);
+  color: #27272a;
+  font-size: var(--site-hero-size);
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: 1.5px;
+  letter-spacing: clamp(0.3px, 1.93px - 0.11vw, 1.5px);
   text-wrap: wrap;
 }
 
@@ -73,6 +82,7 @@
 .description {
   margin-top: 24px;
   color: #71717a;
+  font-size: clamp(1rem, 0.91rem + 0.37vw, 1.25rem);
   font-weight: 300;
   line-height: 1.5;
   text-wrap: wrap;
@@ -82,8 +92,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
-  margin-top: 32px;
+  gap: clamp(16px, 10.24px + 1.475vw, 32px);
+  margin-top: clamp(32px, 26.24px + 1.475vw, 48px);
 }
 
 .socials {
@@ -121,18 +131,13 @@
 }
 
 @media (min-width: 810px) {
-  .hero {
-    padding: 64px 32px;
-  }
-
   .ascii:global(.gradient-ascii-container) {
     opacity: 0.78;
   }
 
   .inner {
-    max-width: 800px;
     align-items: center;
-    gap: 64px;
+    gap: clamp(32px, 17.6px + 3.69vw, 72px);
   }
 
   .copy {
@@ -142,58 +147,16 @@
     text-align: left;
   }
 
-  .eyebrow {
-    font-size: 16px;
-  }
-
-  .headline {
-    margin-top: 16px;
-    font-size: 60px;
-    letter-spacing: 0.3px;
-  }
-
-  .description {
-    font-size: 20px;
-  }
-
   .actions {
     justify-content: flex-start;
-    gap: 32px;
-    margin-top: 48px;
   }
 
   .portraitColumn {
-    width: min(35%, 300px);
+    width: min(35%, 335px);
     flex-shrink: 0;
   }
 
   .portrait:global(.profile-card) {
     width: 100%;
-  }
-}
-
-@media (min-width: 1474px) {
-  .hero {
-    padding: 96px 48px;
-  }
-
-  .inner {
-    max-width: 1080px;
-    gap: 72px;
-  }
-
-  .headline {
-    color: #27272a;
-    font-size: 74px;
-  }
-
-  .portrait:global(.profile-card) {
-    width: min(100%, 335px);
-    margin-inline: auto;
-  }
-
-  .portraitColumn {
-    flex: 1;
-    min-width: 0;
   }
 }

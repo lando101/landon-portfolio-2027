@@ -56,7 +56,7 @@ export function Organizations() {
   }
 
   return (
-    <section ref={sectionRef} id="organizations" className={`${styles.section} font-funnel`} aria-labelledby="organizations-title">
+    <section ref={sectionRef} id="organizations" className={`site-container site-container-narrow ${styles.section} font-funnel`} aria-labelledby="organizations-title">
       <TargetCursor
         container={sectionRef}
         targetSelector={`.${styles.logo}`}
@@ -69,7 +69,7 @@ export function Organizations() {
         thickness={1.5}
         padding={8}
       />
-      <h2 id="organizations-title" className={styles.heading}>Organizations Trust Me.</h2>
+      <h2 id="organizations-title" className={`${styles.heading} font-display`}>Organizations Trust Me.</h2>
       <p className={styles.subtitle}>Trusted with America&apos;s top missions.</p>
 
       <div className={styles.sectorNav} onKeyDown={handleTabKey}>
@@ -122,7 +122,7 @@ export function Organizations() {
                     alt=""
                     width={104}
                     height={104}
-                    sizes="104px"
+                    sizes="(min-width: 720px) 104px, 80px"
                     className={styles.logo}
                     data-cursor-label={`Visit ${acronym ?? name}`}
                   />

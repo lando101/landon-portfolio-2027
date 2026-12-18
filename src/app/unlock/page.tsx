@@ -1,5 +1,15 @@
 import type { Metadata } from "next";
+import { ArrowLeftIcon, EnvelopeSimpleIcon, LockSimpleIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
+import Image from "next/image";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { findProjectByPath, projectPath } from "@/content/projects";
+import { isUnlocked } from "@/lib/auth";
+import { contactEmail } from "@/lib/site";
 import { UnlockForm } from "@/components/unlock-form";
+import AnimatedContent from "@/components/react-bits/AnimatedContent";
+import buttonStyles from "@/components/cta-buttons.module.css";
+import styles from "./unlock.module.css";
 
 export const metadata: Metadata = {
   title: "Protected project",
@@ -10,7 +20,7 @@ export const metadata: Metadata = {
 export const instant = false;
 
 type SearchParams = {
-  next?: string;
+  next?: string | string[];
 };
 
 export default async function UnlockPage({
@@ -19,40 +29,62 @@ export default async function UnlockPage({
   searchParams: Promise<SearchParams>;
 }) {
   const { next } = await searchParams;
-  const target = next?.startsWith("/projects/") ? next : "/";
+  const project = findProjectByPath(typeof next === "string" ? next : undefined);
+  const target = project ? projectPath(project.slug) : "/#work";
+  if (await isUnlocked()) redirect(target);
+  const emailSubject = encodeURIComponent(`Portfolio passcode request${project ? ` — ${project.title}` : ""}`);
 
   return (
-    <div className="mx-auto flex max-w-md flex-col gap-6 px-6 py-24">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">
-          This case study is under NDA
-        </h1>
-        <p className="mt-3 text-muted">
-          Some of my government work isn&apos;t public yet. A password gets you
-          in — and if you don&apos;t have one, I&apos;m happy to walk you through
-          the project or share a redacted version.
-        </p>
-      </div>
+    <section className={`${styles.section} font-funnel`} aria-labelledby="unlock-title">
+      <AnimatedContent className={styles.backRow} distance={20} duration={0.8} ease="power2.out" trigger="mount" once>
+        <Link href="/#work" className={`${buttonStyles.secondary} ${styles.backButton}`}>
+          <ArrowLeftIcon size={18} weight="regular" aria-hidden /> Back to projects
+        </Link>
+      </AnimatedContent>
 
-      <UnlockForm next={target} />
-
-      <p className="text-sm text-muted">
-        Don&apos;t have the password?{" "}
-        <a
-          className="font-medium text-accent transition hover:text-accent-dark"
-          href="mailto:hello@landonux.design?subject=Portfolio%20access%20request"
+      <div className={styles.panel} data-project={Boolean(project)}>
+        <AnimatedContent
+          className={styles.copy}
+          distance={24}
+          duration={0.85}
+          ease="power2.out"
+          stagger={0.12}
+          trigger="mount"
+          delay={0.08}
+          once
         >
-          Request access by email
-        </a>
-        .
-      </p>
+          <span className={styles.lock} aria-hidden="true"><LockSimpleIcon size={24} weight="regular" /></span>
+          <div className={styles.intro}>
+            <h1 id="unlock-title" className={styles.heading}>
+              Unlock {project?.title ?? "case study"}{project?.registered && <sup>®</sup>}
+            </h1>
+            <p className={styles.description}>Enter your six-digit passcode to view this case study.</p>
+          </div>
 
-      <noscript>
-        <p className="text-sm text-muted">
-          The unlock form needs JavaScript. Email me and I&apos;ll send the
-          password.
-        </p>
-      </noscript>
-    </div>
+          <UnlockForm next={target} />
+
+          <div className={styles.contact}>
+            <p className={styles.contactHeading}>Need a passcode?</p>
+            <p className={styles.description}>Reach out to me to request access.</p>
+            <a href={`mailto:${contactEmail}?subject=${emailSubject}`} className={styles.contactLink}>
+              <EnvelopeSimpleIcon size={19} weight="regular" aria-hidden /> {contactEmail}
+            </a>
+            <a href="tel:+14123604941" className={styles.contactLink}>
+              <PhoneIcon size={19} weight="regular" aria-hidden /> (412) 360-4941
+            </a>
+          </div>
+        </AnimatedContent>
+
+        {project && (
+          <AnimatedContent className={styles.preview} distance={32} duration={0.95} ease="power2.out" delay={0.24} trigger="mount" once>
+            <div className={styles.previewImage}>
+              <Image src={project.image} alt={`Preview of ${project.title}`} fill sizes="(min-width: 810px) 400px, 100vw" />
+            </div>
+            <p className={`${styles.projectClient} font-jetbrains`}>{project.client}</p>
+          </AnimatedContent>
+        )}
+      </div>
+      <noscript><p className={styles.noscript}>Please enable JavaScript to enter your passcode.</p></noscript>
+    </section>
   );
 }

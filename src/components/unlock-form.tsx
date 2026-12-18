@@ -1,16 +1,34 @@
 "use client";
 
-import { useState } from "react";
+import { ArrowRightIcon } from "@phosphor-icons/react";
+import { useEffect, useRef, useState } from "react";
+import CodeSlots, { type CodeSlotsStatus } from "./react-bits/CodeSlots";
+import styles from "@/app/unlock/unlock.module.css";
 
 export function UnlockForm({ next }: { next: string }) {
+  const [code, setCode] = useState("");
+  const [status, setStatus] = useState<CodeSlotsStatus>("idle");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const redirectTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (redirectTimer.current !== null) clearTimeout(redirectTimer.current);
+  }, []);
+
+  function handleCodeChange(value: string) {
+    setCode(value);
+    if (status === "error") setStatus("idle");
+    if (value) setError(null);
+  }
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!/^\d{6}$/.test(code) || pending || status === "success") return;
     setPending(true);
     setError(null);
     const body = new FormData(event.currentTarget);
+    body.set("password", code);
     try {
       const response = await fetch("/api/unlock", {
         method: "POST",
@@ -19,10 +37,13 @@ export function UnlockForm({ next }: { next: string }) {
       });
       const data = await response.json();
       if (data.ok) {
-        window.location.assign(data.next);
+        setStatus("success");
+        const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650;
+        redirectTimer.current = setTimeout(() => window.location.replace(data.next), delay);
         return;
       }
       setError(data.error ?? "Something went wrong. Try again.");
+      setStatus("error");
       setPending(false);
     } catch {
       setError("Could not reach the server. Try again.");
@@ -31,34 +52,41 @@ export function UnlockForm({ next }: { next: string }) {
   }
 
   return (
-    <form
-      onSubmit={onSubmit}
-      className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6"
-    >
+    <form onSubmit={onSubmit} className={styles.form}>
       <input type="hidden" name="next" value={next} />
-      <label className="flex flex-col gap-2 text-sm font-medium" htmlFor="password">
-        Password
-        <input
-          id="password"
-          type="password"
-          name="password"
-          required
-          autoFocus
-          aria-describedby={error ? "password-error" : undefined}
-          className="rounded-lg border border-line bg-paper px-3 py-2 transition focus:border-accent"
+      <div className={styles.slots}>
+        <span className={styles.fieldLabel}>Passcode</span>
+        <CodeSlots
+          ariaLabel="Six-digit passcode"
+          length={6}
+          value={code}
+          onChange={handleCodeChange}
+          status={status}
+          disabled={pending && status !== "success"}
+          mask
+          accentColor="#1e7a55"
+          inkColor="#27272a"
+          slotColor="#ffffff"
+          digitColor="#27272a"
+          dangerColor="#b91c1c"
+          slotSize={46}
+          gap={6}
+          radius={10}
+          className="font-jetbrains"
         />
-      </label>
+      </div>
       {error && (
-        <p id="password-error" role="alert" className="text-sm text-red-700">
+        <p role="alert" className={styles.error}>
           {error}
         </p>
       )}
       <button
         type="submit"
-        disabled={pending}
-        className="rounded-lg bg-accent px-4 py-2 font-medium text-white transition hover:bg-accent-dark disabled:opacity-60"
+        disabled={code.length !== 6 || pending || status === "success"}
+        className={styles.unlockButton}
       >
-        {pending ? "Unlocking…" : "Unlock"}
+        {status === "success" ? "Access granted" : pending ? "Unlocking…" : "Unlock case study"}
+        <ArrowRightIcon size={20} weight="bold" aria-hidden />
       </button>
     </form>
   );

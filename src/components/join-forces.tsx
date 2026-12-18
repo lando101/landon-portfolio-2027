@@ -1,5 +1,6 @@
 import { ArrowSquareOutIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
+import { contactEmail } from "@/lib/site";
 import { ButtonMagnet, ContactButton } from "./contact-button";
 import AnimatedContent from "./react-bits/AnimatedContent";
 import Grainient from "./react-bits/Grainient";
@@ -8,14 +9,14 @@ import styles from "./join-forces.module.css";
 
 const contactDetails = [
   { label: "Call me", value: "(412) 360-4941", href: "tel:+14123604941", icon: PhoneIcon },
-  { label: "Email me", value: "landon.messmerjmu@gmail.com", href: "mailto:landon.messmerjmu@gmail.com", icon: EnvelopeSimpleIcon },
-  { label: "Meet IRL", value: "Arlington, VA", icon: MapPinIcon },
+  { label: "Email me", value: contactEmail, href: `mailto:${contactEmail}`, icon: EnvelopeSimpleIcon },
+  { label: "Meet IRL", value: "Virginia", icon: MapPinIcon },
 ];
 
 export function JoinForces() {
   return (
     <section id="join-forces" aria-labelledby="join-forces-title" className={`${styles.section} font-funnel`}>
-      <div className={styles.panel}>
+      <div className={`site-container site-container-wide ${styles.panel}`}>
         <div className={styles.gradientBackdrop} aria-hidden="true">
           <Grainient
             colors={["#769b8c", "#10b981", "#6ee7b7", "#8dc7db", "#7199c2"]}
@@ -37,11 +38,11 @@ export function JoinForces() {
           />
         </div>
         <div className={styles.copy}>
-          <AnimatedContent distance={32} duration={0.9} ease="power2.out" threshold={0.2} stagger={0.12} once>
+          <AnimatedContent className={styles.intro} distance={32} duration={0.9} ease="power2.out" threshold={0.2} stagger={0.12} once>
             <h2 id="join-forces-title" className={styles.heading}>Let&apos;s <span>Join Forces</span>.</h2>
             <p className={styles.description}>
-              Responses typically take <strong>48 hours</strong>. Have a question or need information sooner?
-              Shoot me a text or call me using my contact info below.
+              Have a project in mind or a question about my work? I&apos;d love to hear from you.
+              I typically respond within <strong>48 hours</strong>.
             </p>
           </AnimatedContent>
 
@@ -76,10 +77,10 @@ export function JoinForces() {
             stagger={0.12}
             once
           >
-            <ContactButton label="Contact me now" />
+            <ContactButton label="Get in touch" />
             <ButtonMagnet>
               <button type="button" className={buttonStyles.secondary} disabled>
-                Download Resume
+                Download resume
               </button>
             </ButtonMagnet>
             <div className={styles.socialLinks}>
@@ -118,7 +119,7 @@ export function JoinForces() {
             alt="Landon holding a lightsaber in front of an aircraft."
             width={683}
             height={1024}
-            sizes="(min-width: 1100px) 370px, (min-width: 810px) 320px, 270px"
+            sizes="(min-width: 1100px) 370px, (min-width: 640px) 40vw, (min-width: 460px) 360px, 82vw"
           />
         </AnimatedContent>
       </div>

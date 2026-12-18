@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import {
   Funnel_Display,
@@ -9,8 +10,9 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import { Nav } from "@/components/nav";
+import { ProjectAccessRefresh } from "@/components/project-access-refresh";
 import GradualBlur from "@/components/react-bits/GradualBlur";
-import { siteDescription, siteTitle, siteUrl } from "@/lib/site";
+import { contactEmail, siteDescription, siteTitle, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -26,7 +28,7 @@ const geistMono = Geist_Mono({
 const funnelDisplay = Funnel_Display({
   variable: "--font-funnel-display",
   subsets: ["latin"],
-  weight: ["800"],
+  weight: "variable",
 });
 
 const funnelSans = Funnel_Sans({
@@ -55,7 +57,7 @@ export const metadata: Metadata = {
   description: siteDescription,
 };
 
-// Run in the document head so a reload cannot briefly paint a restored scroll position.
+// Run before visible content so a reload cannot briefly paint a restored scroll position.
 const homepageReloadScroll = `
   (() => {
     if (location.pathname !== "/" || location.hash || history.scrollRestoration !== "auto") return;
@@ -73,14 +75,45 @@ const homepageReloadScroll = `
   })();
 `;
 
+// A browser reload ends access, while ordinary navigation keeps the session.
+const clearUnlockOnReload = `
+  (() => {
+    if (performance.getEntriesByType("navigation")[0]?.type !== "reload") return;
+
+    const root = document.documentElement;
+    root.setAttribute("data-resetting-unlock", "");
+
+    fetch("/api/unlock", { method: "DELETE", cache: "no-store" })
+      .then(response => {
+        if (!response.ok) throw new Error("Could not reset access");
+        return response.json();
+      })
+      .then(({ cleared }) => {
+        if (cleared) location.replace(location.href);
+        else root.removeAttribute("data-resetting-unlock");
+      })
+      .catch(() => root.removeAttribute("data-resetting-unlock"));
+  })();
+`;
+
+async function CopyrightYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${funnelDisplay.variable} ${funnelSans.variable} ${jetbrainsMono.variable} ${inter.variable} h-full scroll-pt-[var(--site-header-height)] antialiased`}
     >
       <head>
         <style>{`
+          html[data-resetting-unlock] main {
+            visibility: hidden;
+          }
           @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
             [data-animated-content-mount-pending] {
               opacity: 0;
@@ -88,9 +121,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             }
           }
         `}</style>
-        <script id="homepage-reload-scroll" dangerouslySetInnerHTML={{ __html: homepageReloadScroll }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
+        <script
+          id="portfolio-startup"
+          dangerouslySetInnerHTML={{ __html: clearUnlockOnReload + homepageReloadScroll }}
+        />
+        <ProjectAccessRefresh />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
@@ -100,13 +137,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="sticky top-0 z-20 bg-transparent">
           <GradualBlur
             position="top"
-            height="var(--site-header-height)"
+            height="var(--site-header-blur-height)"
             strength={1.25}
             layers={6}
             curve="bezier"
             zIndex={0}
           />
-          <div className="relative z-10 flex h-[var(--site-header-height)] w-full items-center justify-between px-6 md:px-8">
+          <div className="site-container site-container-wide relative z-10 flex h-[var(--site-header-height)] items-center justify-between">
             <Link href="/" className="font-brand text-xl leading-none">
               <span className="font-medium text-black">LANDON</span>{" "}
               <span className="font-light text-[rgba(92,92,92,0.83)]">UX</span>
@@ -118,13 +155,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <footer className="border-t border-line">
-          <div className="mx-auto flex w-full max-w-5xl flex-col gap-2 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2027 Landon Messmer. All rights reserved.</p>
+          <div className="site-container site-container-wide flex flex-col gap-2 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+            <p>© <CopyrightYear /> Landon Messmer. All rights reserved.</p>
             <a
-              href="mailto:hello@landonux.design"
+              href={`mailto:${contactEmail}`}
               className="transition hover:text-ink"
             >
-              hello@landonux.design
+              {contactEmail}
             </a>
           </div>
         </footer>

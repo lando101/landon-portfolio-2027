@@ -4,24 +4,24 @@ import AnimatedContent from "./react-bits/AnimatedContent";
 import styles from "./experience.module.css";
 
 const clearances = [
-  { name: "Top Secret w/ SCI Eligibility", detail: "Active / DoD Sponsored / Summer 2023 Re-investigation" },
-  { name: "Public Trust", detail: "Active / Ed Sponsored / Winter 2023 Investigation" },
+  { name: "Top Secret with SCI Eligibility", detail: "Active / DoD-sponsored / Summer 2023 reinvestigation" },
+  { name: "Public Trust", detail: "Active / ED-sponsored / Winter 2023 investigation" },
 ];
 
 const employment = [
-  { period: "2022—Now", name: "Deloitte Digital", detail: "Studio Senior" },
-  { period: "2018—2022", name: "Booz Allen Hamilton", detail: "Staff Technologist" },
-  { period: "May—Aug '17", name: "NGA", detail: "Web Design Internship" },
+  { period: "2022–Present", name: "Deloitte Digital", detail: "Studio Senior" },
+  { period: "2018–2022", name: "Booz Allen Hamilton", detail: "Staff Technologist" },
+  { period: "May–Aug 2017", name: "NGA", detail: "Web Design Internship" },
 ];
 
 const clients = [
-  { period: "2025—Now", name: "FDIC", detail: "Lead UX Designer and Front-end Engineer" },
-  { period: "2022—2025", name: "Department of Education / FSA", detail: "Lead UX Interaction Designer" },
-  { period: "2022—2022", name: "State of Texas", detail: "Front-End Developer" },
-  { period: "2022—2022", name: "Army", detail: "UX Designer" },
-  { period: "2021—2022", name: "Internal Booz Allen Hamilton", detail: "Lead UX Designer" },
-  { period: "2020—2021", name: "DIA", detail: "Lead UX Designer" },
-  { period: "2018—2020", name: "FBI / DoJ", detail: "Lead UX Designer" },
+  { period: "2025–Present", name: "FDIC", detail: "Lead UX Designer and Front-End Engineer" },
+  { period: "2022–2025", name: "Department of Education / FSA", detail: "Lead UX Interaction Designer" },
+  { period: "2022", name: "State of Texas", detail: "Front-End Developer" },
+  { period: "2022", name: "U.S. Army", detail: "UX Designer" },
+  { period: "2021–2022", name: "Booz Allen Hamilton", detail: "Lead UX Designer" },
+  { period: "2020–2021", name: "DIA", detail: "Lead UX Designer" },
+  { period: "2018–2020", name: "FBI / DOJ", detail: "Lead UX Designer" },
 ];
 
 function GroupHeading({ id, title }: { id: string; title: string }) {
@@ -62,9 +62,9 @@ function HistoryGroup({ id, title, entries }: {
 
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className={`${styles.section} font-funnel`}>
-      <h2 id="experience-title" className={styles.heading}>Industry Proven Experience.</h2>
-      <p className={styles.subtitle}>Ready to solve problems now.</p>
+    <section id="experience" aria-labelledby="experience-title" className={`site-container site-container-wide ${styles.section} font-funnel`}>
+      <h2 id="experience-title" className={`${styles.heading} font-display`}>Professional Experience.</h2>
+      <p className={styles.subtitle}>A background in UX design, front-end engineering, and federal consulting.</p>
 
       <AnimatedContent
         className={styles.columns}
@@ -75,7 +75,7 @@ export function Experience() {
         once
       >
         <section aria-labelledby="experience-clearances">
-          <GroupHeading id="experience-clearances" title="Clearances" />
+          <GroupHeading id="experience-clearances" title="Clearances & Public Trust" />
           <ul className={styles.entries} role="list">
             {clearances.map(({ name, detail }) => (
               <li key={name}>

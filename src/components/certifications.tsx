@@ -132,7 +132,7 @@ export function Certifications() {
   }, [embla, ready, foilReady]);
 
   return (
-    <section id="certifications" aria-labelledby="certifications-title" className={`${styles.section} font-funnel`}>
+    <section id="certifications" aria-labelledby="certifications-title" className={`site-container site-container-wide ${styles.section} font-funnel`}>
       <AnimatedContent
         distance={32}
         duration={0.9}
@@ -142,7 +142,7 @@ export function Certifications() {
         onComplete={() => setHighlighted(true)}
         once
       >
-        <h2 id="certifications-title" className={styles.heading}>Certifications That Count.</h2>
+        <h2 id="certifications-title" className={`${styles.heading} font-display`}>Certifications That Count.</h2>
         <p className={styles.subtitle} data-highlighted={highlighted}>
           Building expertise across <mark className={styles.highlight}>UX, AI, Agile, and software</mark> development.
         </p>
