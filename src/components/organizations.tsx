@@ -70,7 +70,7 @@ export function Organizations() {
         padding={8}
       />
       <h2 id="organizations-title" className={`${styles.heading} font-display`}>Who I’ve Worked With.</h2>
-      <p className={styles.subtitle}>My work spans federal agencies and consulting teams.</p>
+      <p className={styles.subtitle}>Trusted with some of America’s most critical services.</p>
 
       <div className={styles.sectorNav} onKeyDown={handleTabKey}>
         <PillNav

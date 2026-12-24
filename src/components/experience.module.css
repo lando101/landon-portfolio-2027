@@ -4,6 +4,11 @@
   scroll-margin-top: 24px;
 }
 
+.heading,
+.subtitle {
+  text-align: center;
+}
+
 .heading {
   color: #27272a;
   font-size: var(--site-heading-size);

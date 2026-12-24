@@ -7,6 +7,7 @@ import {
   CaretRightIcon,
   MapPinIcon,
   PlayIcon,
+  XLogoIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react";
 import useEmblaCarousel from "embla-carousel-react";
@@ -199,7 +200,7 @@ export function PersonalProjects() {
                             <>
                               <li>469k views</li>
                               <li>4k likes</li>
-                              <li>X</li>
+                              <li><XLogoIcon role="img" aria-label="X" weight="fill" /></li>
                             </>
                           )}
                         </ul>
