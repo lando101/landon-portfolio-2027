@@ -154,8 +154,8 @@ export default function Home() {
                 />
               </h1>
               <p className={`${styles.description} font-funnel`}>
-                Top Secret SCI cleared designer dedicated to creating world class
-                interactions for America&apos;s leading agencies.
+                I design and build software for federal agencies. I hold a Top Secret
+                clearance with SCI eligibility.
               </p>
             </AnimatedContent>
             <AnimatedContent

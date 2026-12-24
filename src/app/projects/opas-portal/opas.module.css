@@ -1,0 +1,168 @@
+.opas {
+  --quote-mark: #e9b29f;
+  --quote-credit: #95492f;
+}
+
+.opas > section > header > svg {
+  color: #a34a2d;
+  background: #f9e1d7;
+}
+
+.opas strong {
+  font-weight: 600;
+}
+
+.opas .numbers {
+  background: radial-gradient(101% 50% at 106.7% 50%, #efbba9, #fae8e1 30%, #fafafa 83%);
+}
+
+.rename {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  margin-block: 20px;
+  padding: clamp(16px, 2vw, 24px);
+  background: #faeee9;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+
+.rename > span, .screen span {
+  font-family: var(--font-roboto-mono), "Roboto Mono", monospace;
+  font-size: 14px;
+}
+
+.rename > span {
+  white-space: nowrap;
+}
+
+.rename svg, .decisions svg {
+  color: var(--quote-credit);
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.rename strong {
+  color: #27272a;
+}
+
+.opas :global(#define) > section:first-of-type > div {
+  border-top: 0;
+}
+
+.decisions {
+  margin-top: 24px;
+}
+
+.decisions > div {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 24px;
+  padding-block: 20px;
+  line-height: 1.5;
+  border-top: 1px solid #ddd;
+}
+
+.decisions > div:last-child {
+  padding-bottom: 0;
+}
+
+.decisions dt {
+  font-weight: 550;
+  color: #27272a;
+}
+
+.decisions dd {
+  display: flex;
+  gap: 16px;
+}
+
+.decisions svg {
+  margin-top: calc(0.75em - 10px);
+}
+
+.ideation a img {
+  border-radius: 0;
+}
+
+.screen {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--site-content-spacing);
+  align-items: center;
+}
+
+.screen + .screen {
+  margin-top: var(--site-content-spacing);
+  border-top: 1px solid #e4e4e7;
+  padding-top: var(--site-content-spacing);
+}
+
+.screen:last-child {
+  margin-bottom: var(--site-section-spacing);
+}
+
+.screen h4 {
+  font-size: clamp(1.35rem, 2vw, 1.625rem);
+  margin-block: 6px 20px;
+}
+
+.screen h5 {
+  font-size: 1em;
+}
+
+/* The original export stacks both wireframes. Each preview links to the full sheet. */
+.wireframe {
+  aspect-ratio: 720 / 445;
+  cursor: zoom-in;
+}
+
+.wireframe img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.screen + .screen .wireframe img {
+  object-position: bottom;
+}
+
+.opas .outcomes > li::before {
+  content: none;
+}
+
+.outcomes svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: calc(0.9em - 9px);
+  color: #33866f;
+}
+
+.finalScreens {
+  margin-top: var(--site-content-spacing);
+}
+
+.opas .finalScreens button:global(.focus-lens) {
+  background-color: #fafafa;
+  box-shadow: none;
+}
+
+@media (width < 810px) {
+  .screen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 640px) {
+  .decisions > div {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .decisions dd {
+    gap: 10px;
+  }
+}

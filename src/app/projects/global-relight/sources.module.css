@@ -1,0 +1,103 @@
+.sources {
+  --quote-mark: #adcfe9;
+  --quote-credit: #24648e;
+}
+
+.sources > section > header > svg {
+  color: #246b9a;
+  background: #dcedfa;
+}
+
+.sources strong {
+  font-weight: 600;
+}
+
+.sources :is(ol, ul, figure) + h4 {
+  margin-top: 28px;
+}
+
+.divider {
+  width: min(var(--site-container-narrow), 100% - 2 * var(--site-gutter));
+  margin: var(--site-content-spacing) auto;
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+
+.sources .priorities > li::before {
+  content: none;
+}
+
+.priorities svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: calc(0.9em - 9px);
+  color: #33866f;
+}
+
+.chart {
+  margin-top: 28px;
+}
+
+.chart figcaption {
+  color: #3f3f46;
+  font-family: var(--font-roboto-mono), monospace;
+  line-height: 1.5;
+  font-size: 0.9em;
+  margin-bottom: 12px;
+}
+
+.chart dl {
+  display: grid;
+  gap: 12px;
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 14px;
+  background: white;
+  font-size: 0.88em;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart dl > div, .chart dd {
+  display: grid;
+  grid-template-columns: 12em 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.chart dd {
+  grid-template-columns: 1fr 4ch;
+  gap: 10px;
+  text-align: right;
+  color: #27272a;
+}
+
+.chart dd span {
+  display: block;
+  height: 9px;
+  border-radius: 10px;
+  background: #f1f3f6;
+}
+
+.chart dd span > span {
+  background: #b7c5d5;
+}
+
+.chart dd span > .leading {
+  background: #326d9c;
+}
+
+.sources .revision {
+  margin-block: var(--site-content-spacing);
+}
+
+.sources .revision + div {
+  margin-top: 0;
+}
+
+@media (width < 560px) {
+  .chart dl > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

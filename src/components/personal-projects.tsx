@@ -32,7 +32,7 @@ const projects = [
   {
     slug: "utah",
     title: "Utah",
-    description: "A cinematic journey through Canyonlands and Arches National Parks.",
+    description: "A short film about Canyonlands and Arches National Parks.",
     video: "iCwnMGTQXAI",
   },
   {
@@ -97,7 +97,7 @@ export function PersonalProjects() {
   return (
     <section id="personal-projects" aria-labelledby="personal-projects-title" className={styles.section}>
       <p className={`${styles.kicker} font-funnel`}>
-        <ArrowDownIcon aria-hidden size={18} /> More cool stuff <ArrowDownIcon aria-hidden size={18} />
+        <ArrowDownIcon aria-hidden size={18} /> Beyond client work <ArrowDownIcon aria-hidden size={18} />
       </p>
       <ProjectSectionHeading
         id="personal-projects-title"

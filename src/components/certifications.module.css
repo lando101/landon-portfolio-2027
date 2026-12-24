@@ -22,32 +22,31 @@
 }
 
 .highlight {
-  --highlight-height: 86%;
-
   padding: 0.04em 0.2em;
+  border-radius: 6px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   background-color: transparent;
   background-image: linear-gradient(#fef08a, #fef08a);
   background-position: left 65%;
   background-repeat: no-repeat;
-  background-size: 100% var(--highlight-height);
+  background-size: 100% 100%;
   color: #3f3f46;
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .highlight {
-    background-size: 0% var(--highlight-height);
+    background-size: 0% 100%;
   }
 
   .subtitle[data-highlighted="true"] .highlight {
-    animation: highlightSwipe 650ms cubic-bezier(0.45, 0, 0.2, 1) 200ms both;
+    animation: highlightSwipe 350ms cubic-bezier(0.45, 0, 0.2, 1) 240ms both;
   }
 }
 
 @keyframes highlightSwipe {
-  from { background-size: 0% var(--highlight-height); }
-  to { background-size: 100% var(--highlight-height); }
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
 }
 
 .carouselGroup {

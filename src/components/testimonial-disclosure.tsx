@@ -2,11 +2,27 @@
 
 import { CaretDownIcon } from "@phosphor-icons/react";
 import { gsap } from "gsap";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
 import styles from "./testimonials.module.css";
 
-export function TestimonialDisclosure({ children }: { children: ReactNode }) {
+type DisclosureProps = {
+  children: ReactNode;
+  previewHeight?: number;
+  expandLabel?: string;
+  collapseLabel?: string;
+  variant?: "testimonials" | "content";
+};
+
+export function ContentDisclosure({
+  children,
+  previewHeight = 500,
+  expandLabel = "View all testimonials",
+  collapseLabel = "Show fewer",
+  variant = "content",
+}: DisclosureProps) {
   const [expanded, setExpanded] = useState(false);
+  const [overflows, setOverflows] = useState(true);
+  const panelId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -14,7 +30,7 @@ export function TestimonialDisclosure({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const content = contentRef.current;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!content || motion.matches || typeof IntersectionObserver === "undefined") return;
+    if (variant !== "testimonials" || !content || motion.matches || typeof IntersectionObserver === "undefined") return;
 
     const cards = Array.from(content.querySelectorAll<HTMLElement>(`.${styles.card}`));
     const pending = new Set<Element>(cards);
@@ -61,14 +77,18 @@ export function TestimonialDisclosure({ children }: { children: ReactNode }) {
       motion.removeEventListener("change", stopForReducedMotion);
       context.revert();
     };
-  }, []);
+  }, [variant]);
 
   useEffect(() => {
     const panel = panelRef.current;
     const content = contentRef.current;
     if (!panel || !content) return;
 
-    const measure = () => panel.style.setProperty("--feedback-height", `${Math.ceil(content.getBoundingClientRect().height)}px`);
+    const measure = () => {
+      const height = Math.ceil(content.getBoundingClientRect().height);
+      panel.style.setProperty("--feedback-height", `${height}px`);
+      setOverflows(height > previewHeight);
+    };
     measure();
 
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
@@ -79,7 +99,7 @@ export function TestimonialDisclosure({ children }: { children: ReactNode }) {
       observer?.disconnect();
       window.removeEventListener("resize", measure);
     };
-  }, []);
+  }, [previewHeight]);
 
   function keepButtonVisible() {
     const button = buttonRef.current;
@@ -96,9 +116,15 @@ export function TestimonialDisclosure({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className={styles.disclosure} data-expanded={expanded}>
+    <div
+      className={styles.disclosure}
+      data-expanded={expanded}
+      data-variant={variant}
+      data-overflow={variant === "testimonials" || overflows}
+      style={{ "--preview-height": `${previewHeight}px` } as CSSProperties}
+    >
       <div
-        id="testimonials-feedback"
+        id={panelId}
         ref={panelRef}
         className={styles.preview}
         onTransitionEnd={(event) => {
@@ -116,13 +142,17 @@ export function TestimonialDisclosure({ children }: { children: ReactNode }) {
           ref={buttonRef}
           className={styles.toggle}
           aria-expanded={expanded}
-          aria-controls="testimonials-feedback"
+          aria-controls={panelId}
           onClick={toggleExpanded}
         >
-          {expanded ? "Show fewer" : "View all testimonials"}
+          {expanded ? collapseLabel : expandLabel}
           <CaretDownIcon aria-hidden size={16} weight="bold" className={styles.chevron} />
         </button>
       </div>
     </div>
   );
+}
+
+export function TestimonialDisclosure({ children }: { children: ReactNode }) {
+  return <ContentDisclosure variant="testimonials">{children}</ContentDisclosure>;
 }

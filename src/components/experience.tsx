@@ -64,7 +64,7 @@ export function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-title" className={`site-container site-container-wide ${styles.section} font-funnel`}>
       <h2 id="experience-title" className={`${styles.heading} font-display`}>Professional Experience.</h2>
-      <p className={styles.subtitle}>A background in UX design, front-end engineering, and federal consulting.</p>
+      <p className={styles.subtitle}>I’ve worked in UX design, front-end engineering, and federal consulting.</p>
 
       <AnimatedContent
         className={styles.columns}

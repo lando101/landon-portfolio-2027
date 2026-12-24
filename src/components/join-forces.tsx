@@ -10,7 +10,7 @@ import styles from "./join-forces.module.css";
 const contactDetails = [
   { label: "Call me", value: "(412) 360-4941", href: "tel:+14123604941", icon: PhoneIcon },
   { label: "Email me", value: contactEmail, href: `mailto:${contactEmail}`, icon: EnvelopeSimpleIcon },
-  { label: "Meet IRL", value: "Virginia", icon: MapPinIcon },
+  { label: "Based in", value: "Virginia", icon: MapPinIcon },
 ];
 
 export function JoinForces() {

@@ -15,7 +15,7 @@ const certifications = [
     badge: "claude.webp",
     title: "Claude Certified Associate",
     year: 2026,
-    description: "Anthropic Certified: Applying Claude to business workflows, evaluating AI output, and using AI responsibly.",
+    description: "Using Claude at work, evaluating its responses, and applying AI responsibly.",
     href: "https://www.credly.com/badges/8805622c-8991-463e-9b04-629b62085baf/public_url",
   },
   {
@@ -23,7 +23,7 @@ const certifications = [
     badge: "nng-current.webp",
     title: "NN/g UX Certified",
     year: 2020,
-    description: "NN/g UX Certified: Expertise in Research-Driven, User-Centered Design.",
+    description: "Using research findings to guide product design decisions.",
     href: "https://www.nngroup.com/ux-certification/people/",
   },
   {
@@ -31,7 +31,7 @@ const certifications = [
     badge: "google-gradient.webp",
     title: "Foundations of UX",
     year: 2022,
-    description: "Google UX Design Certified: Foundations in User-Centered Design & Research.",
+    description: "Learning how people use a product and designing around their needs.",
     href: "https://www.coursera.org/learn/foundations-user-experience-design",
   },
   {
@@ -39,7 +39,7 @@ const certifications = [
     badge: "agile-ica.webp",
     title: "Certified Agile Professional",
     year: 2019,
-    description: "ICP Certified: Agile Mindset & Team Collaboration Expert.",
+    description: "Working in Agile teams to plan, deliver, and improve software.",
     href: "https://www.icagile.com/credentials/178fb924-c365-46d8-a25b-fd9b517f7f53",
   },
   {
@@ -47,7 +47,7 @@ const certifications = [
     badge: "pega.webp",
     title: "Certified Business Architect",
     year: 2018,
-    description: "Pega Certified Business Architect: Expertise in Scalable, Rule-Driven Solutions.",
+    description: "Turning business requirements into rules and workflows in Pega.",
     href: "https://academy.pega.com/verify-certification?email=landon.messmerjmu%40gmail.com",
   },
 ];
@@ -139,12 +139,12 @@ export function Certifications() {
         ease="power2.out"
         threshold={0.2}
         stagger={0.12}
-        onComplete={() => setHighlighted(true)}
+        onStart={() => setHighlighted(true)}
         once
       >
-        <h2 id="certifications-title" className={`${styles.heading} font-display`}>Certifications That Count.</h2>
+        <h2 id="certifications-title" className={`${styles.heading} font-display`}>Certified Where It Matters.</h2>
         <p className={styles.subtitle} data-highlighted={highlighted}>
-          Building expertise across <mark className={styles.highlight}>UX, AI, Agile, and software</mark> development.
+          Trainings that cover <mark className={styles.highlight}>UX, AI, Agile practices, and software</mark> development.
         </p>
       </AnimatedContent>
 

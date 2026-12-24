@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { cacheLife } from "next/cache";
-import Link from "next/link";
 import {
   Funnel_Display,
   Funnel_Sans,
@@ -11,8 +9,11 @@ import {
 } from "next/font/google";
 import { Nav } from "@/components/nav";
 import { ProjectAccessRefresh } from "@/components/project-access-refresh";
+import { caseStudyPasscodesEnabled } from "@/content/projects";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteWordmark } from "@/components/site-wordmark";
 import GradualBlur from "@/components/react-bits/GradualBlur";
-import { contactEmail, siteDescription, siteTitle, siteUrl } from "@/lib/site";
+import { siteDescription, siteTitle, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteTitle,
-    template: "%s — Landon Messmer",
+    template: "%s | Landon Messmer",
   },
   description: siteDescription,
 };
@@ -96,12 +97,6 @@ const clearUnlockOnReload = `
   })();
 `;
 
-async function CopyrightYear() {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
-}
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -125,9 +120,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <script
           id="portfolio-startup"
-          dangerouslySetInnerHTML={{ __html: clearUnlockOnReload + homepageReloadScroll }}
+          dangerouslySetInnerHTML={{
+            __html: (caseStudyPasscodesEnabled ? clearUnlockOnReload : "") + homepageReloadScroll,
+          }}
         />
-        <ProjectAccessRefresh />
+        {caseStudyPasscodesEnabled && <ProjectAccessRefresh />}
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
@@ -144,27 +141,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             zIndex={0}
           />
           <div className="site-container site-container-wide relative z-10 flex h-[var(--site-header-height)] items-center justify-between">
-            <Link href="/" className="font-brand text-xl leading-none">
-              <span className="font-medium text-black">LANDON</span>{" "}
-              <span className="font-light text-[rgba(92,92,92,0.83)]">UX</span>
-            </Link>
+            <SiteWordmark />
             <Nav />
           </div>
         </header>
         <main id="main" className="flex-1">
           {children}
         </main>
-        <footer className="border-t border-line">
-          <div className="site-container site-container-wide flex flex-col gap-2 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-            <p>© <CopyrightYear /> Landon Messmer. All rights reserved.</p>
-            <a
-              href={`mailto:${contactEmail}`}
-              className="transition hover:text-ink"
-            >
-              {contactEmail}
-            </a>
-          </div>
-        </footer>
+        <SiteFooter />
       </body>
     </html>
   );

@@ -1,0 +1,45 @@
+.button {
+  position: fixed;
+  z-index: 19;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  background: #18181b;
+  color: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 16%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  cursor: pointer;
+  transition: opacity 180ms ease, transform 180ms ease, box-shadow 180ms ease, visibility 180ms;
+}
+
+.button[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media print {
+  .button {
+    display: none;
+  }
+}

@@ -10,27 +10,27 @@ const experience = [
   {
     role: "Lead UX Designer",
     org: "Clever Digital",
-    period: "2023 — Present",
-    note: "Leading design for government and public-service products, from research to shipped interfaces.",
+    period: "2023–Present",
+    note: "Lead design for public services, from early research through launch.",
   },
   {
     role: "UX Designer",
     org: "Studio Nimbus",
-    period: "2020 — 2023",
-    note: "Designed web products and design-system components for nonprofit and civic clients.",
+    period: "2020–2023",
+    note: "Designed web applications and reusable components for nonprofits and civic organizations.",
   },
   {
     role: "Product Designer",
     org: "Freelance",
-    period: "2018 — 2020",
-    note: "End-to-end design for early-stage startups: research, UX, and UI.",
+    period: "2018–2020",
+    note: "Conducted user research and designed interfaces for early-stage startups.",
   },
 ];
 
 const education = [
   {
     school: "University of Central Arkansas",
-    detail: "BA, Computer Information Systems — Minor, Design",
+    detail: "BA in Computer Information Systems, minor in Design",
   },
 ];
 
@@ -40,8 +40,7 @@ export default function Resume() {
       <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Resume</h1>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
         <p className="text-muted">
-          This page is the source of truth for my experience — print or save it
-          as a PDF whenever you need it.
+          You can print my resume or save it as a PDF.
         </p>
         <PrintButton />
       </div>

@@ -23,7 +23,7 @@
 
 .preview {
   position: relative;
-  max-height: 500px;
+  max-height: var(--preview-height, 500px);
   overflow: clip;
   mask-image: linear-gradient(#000 0, #000 calc(100% - 140px), transparent 100%);
   mask-size: 100% 100%;
@@ -33,6 +33,20 @@
 .disclosure[data-expanded="true"] .preview {
   max-height: var(--feedback-height, none);
   mask-size: 100% calc(100% + 140px);
+}
+
+.disclosure[data-variant="content"] {
+  max-width: none;
+  margin: 0;
+}
+
+.disclosure[data-overflow="false"] .preview {
+  max-height: none;
+  mask-image: none;
+}
+
+.disclosure[data-overflow="false"] .actions {
+  display: none;
 }
 
 .actions {

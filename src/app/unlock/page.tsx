@@ -32,7 +32,7 @@ export default async function UnlockPage({
   const project = findProjectByPath(typeof next === "string" ? next : undefined);
   const target = project ? projectPath(project.slug) : "/#work";
   if (await isUnlocked()) redirect(target);
-  const emailSubject = encodeURIComponent(`Portfolio passcode request${project ? ` — ${project.title}` : ""}`);
+  const emailSubject = encodeURIComponent(`Portfolio passcode request${project ? ` for ${project.title}` : ""}`);
 
   return (
     <section className={`${styles.section} font-funnel`} aria-labelledby="unlock-title">
@@ -65,7 +65,7 @@ export default async function UnlockPage({
 
           <div className={styles.contact}>
             <p className={styles.contactHeading}>Need a passcode?</p>
-            <p className={styles.description}>Reach out to me to request access.</p>
+            <p className={styles.description}>Email or call me to request access.</p>
             <a href={`mailto:${contactEmail}?subject=${emailSubject}`} className={styles.contactLink}>
               <EnvelopeSimpleIcon size={19} weight="regular" aria-hidden /> {contactEmail}
             </a>

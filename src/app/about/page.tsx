@@ -22,17 +22,15 @@ export default function About() {
         Hello, I&apos;m Landon.
       </h1>
       <p className="mt-6 text-lg leading-relaxed text-muted">
-        I&apos;m a Lead UX Designer in Little Rock, AR, designing web products
-        that feel approachable, clear, and useful. I lead design for
-        government and public-service teams, and I believe the best design work
-        starts with listening — to users, to teammates, and to the problem
-        itself.
+        I’m a lead UX designer and front-end engineer. I work with government
+        teams to make everyday tasks easier, from checking a student loan
+        balance to finding the right application.
       </p>
       <p className="mt-4 leading-relaxed text-muted">
-        My practice is research-first and prototype-happy: I sit with real
-        users early, wireframe in public, and test until the happy path holds
-        and the edge cases stop biting. I care about plain language, honest
-        contrast, and interfaces that respect people&apos;s time.
+        I start by listening to the people who use a service and the team
+        behind it. I share early sketches, build prototypes, and watch where
+        people get stuck. Sometimes a clearer label or a more visible button
+        makes all the difference.
       </p>
 
       <section className="mt-14">

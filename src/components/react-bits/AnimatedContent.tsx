@@ -30,6 +30,8 @@ export interface AnimatedContentProps extends Omit<HTMLAttributes<HTMLElement>, 
   stagger?: number;
   staggerFrom?: AnimatedContentStaggerFrom;
   trigger?: 'scroll' | 'mount';
+  hideUntilReady?: boolean;
+  replayOnRevisit?: boolean;
   once?: boolean;
   scrub?: boolean | number;
   disappearAfter?: number;
@@ -74,6 +76,8 @@ const AnimatedContent = ({
   stagger = 0,
   staggerFrom = 'start',
   trigger = 'scroll',
+  hideUntilReady = false,
+  replayOnRevisit = false,
   once = true,
   scrub = false,
   disappearAfter = 0,
@@ -89,7 +93,7 @@ const AnimatedContent = ({
   const ref = useRef<HTMLElement>(null);
   const completedRef = useRef(false);
   const callbacksRef = useRef({ onStart, onComplete, onDisappearanceComplete });
-  const mountPending = trigger === 'mount' && animateOpacity && initialOpacity === 0;
+  const mountPending = (trigger === 'mount' || hideUntilReady) && animateOpacity && initialOpacity === 0;
 
   useIsomorphicLayoutEffect(() => {
     callbacksRef.current = { onStart, onComplete, onDisappearanceComplete };
@@ -98,7 +102,7 @@ const AnimatedContent = ({
   useIsomorphicLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
-    if (once && !scrub && disappearAfter <= 0 && completedRef.current) return undefined;
+    if (once && !scrub && disappearAfter <= 0 && completedRef.current && !replayOnRevisit) return undefined;
 
     let scroller: Element | string | null = container || document.getElementById('snap-main-container') || null;
     if (typeof scroller === 'string') scroller = document.querySelector(scroller);
@@ -186,12 +190,13 @@ const AnimatedContent = ({
       });
       tl.fromTo(targets, from, to, scrub ? 0 : Math.max(delay, 0));
 
+      // Prepare staggered targets before removing the server-rendered visibility guard.
+      if (mountPending) {
+        gsap.set(targets, from);
+        el.removeAttribute('data-animated-content-mount-pending');
+      }
+
       if (trigger === 'mount') {
-        // Set every staggered target to its initial state before revealing the wrapper.
-        if (mountPending) {
-          gsap.set(targets, from);
-          el.removeAttribute('data-animated-content-mount-pending');
-        }
         tl.play();
         return;
       }
@@ -226,7 +231,12 @@ const AnimatedContent = ({
       if (scrollTrigger.isActive || scrollTrigger.progress > 0) tl.play();
     }, el);
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      // Next.js can hide a route with Activity while preserving its refs.
+      // Reset the completed flag so the entrance can run when it becomes visible again.
+      if (replayOnRevisit) completedRef.current = false;
+    };
   }, [
     container,
     distance,
@@ -247,6 +257,7 @@ const AnimatedContent = ({
     staggerFrom,
     trigger,
     mountPending,
+    replayOnRevisit,
     once,
     scrub,
     disappearAfter,

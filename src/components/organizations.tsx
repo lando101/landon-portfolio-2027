@@ -69,8 +69,8 @@ export function Organizations() {
         thickness={1.5}
         padding={8}
       />
-      <h2 id="organizations-title" className={`${styles.heading} font-display`}>Organizations Trust Me.</h2>
-      <p className={styles.subtitle}>Trusted with America&apos;s top missions.</p>
+      <h2 id="organizations-title" className={`${styles.heading} font-display`}>Who I’ve Worked With.</h2>
+      <p className={styles.subtitle}>My work spans federal agencies and consulting teams.</p>
 
       <div className={styles.sectorNav} onKeyDown={handleTabKey}>
         <PillNav
