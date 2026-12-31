@@ -1,0 +1,106 @@
+.counter {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.display {
+  display: flex;
+  justify-content: center;
+  gap: 0px;
+  font-family: ui-monospace, "SFMono-Regular", "Liberation Mono", monospace;
+  font-weight: 760;
+  letter-spacing: 0;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell {
+  position: relative;
+  width: 0.78em;
+  min-width: 0;
+  height: 1.08em;
+  text-align: center;
+}
+
+.cell[data-symbol="false"] {
+  /* Minimal preset: a 0.051em hinge at depth 0.6, without a tile background. */
+  mask-image: linear-gradient(black calc(50% - 0.0255em), transparent 0 calc(50% + 0.0255em), black 0);
+}
+
+.tile {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .static {
+    visibility: hidden;
+  }
+
+  .tile {
+    display: block;
+    position: absolute;
+    inset: 0;
+    perspective: 10em;
+  }
+}
+
+.faces > span {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  animation-duration: var(--flip);
+  animation-fill-mode: both;
+}
+
+.top, .front {
+  clip-path: inset(0 0 50%);
+}
+
+.bottom, .back {
+  clip-path: inset(50% 0 0);
+}
+
+.top {
+  animation-name: reveal;
+}
+
+.bottom {
+  animation-name: cover;
+}
+
+.front {
+  animation-name: fold;
+}
+
+.back {
+  animation-name: unfold;
+}
+
+@keyframes fold {
+  from {
+    transform: rotateX(0);
+    filter: brightness(1.08);
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+  50%, to { transform: rotateX(-90deg); filter: brightness(0.46); }
+}
+
+@keyframes unfold {
+  0%, 50% {
+    transform: rotateX(90deg);
+    filter: brightness(0.52);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  to { transform: rotateX(0); filter: brightness(1); }
+}
+
+@keyframes reveal {
+  from { clip-path: inset(0 0 100%); animation-timing-function: ease-in; }
+  50%, to { clip-path: inset(0 0 50%); }
+}
+
+@keyframes cover {
+  0%, 50% { clip-path: inset(50% 0 0); animation-timing-function: ease-out; }
+  to { clip-path: inset(100% 0 0); }
+}

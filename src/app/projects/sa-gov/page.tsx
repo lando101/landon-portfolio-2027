@@ -11,6 +11,7 @@ import { projects, projectUnlockHref } from "@/content/projects";
 import { isUnlocked } from "@/lib/auth";
 import { HighlightsJourneyMaps } from "../journey-maps";
 import { ScreenLens } from "../case-study-media";
+import { CaseStudyNumbers } from "../case-study-numbers";
 import { Comparison, ComponentComparison, ComponentReview, Variations } from "./dashboard-interactions";
 import study from "../case-study.module.css";
 import styles from "./dashboard.module.css";
@@ -163,20 +164,17 @@ export default async function SaGovPage() {
         </ol>
       </CaseStudyOverview>
 
-      <section className={`${study.metrics} ${styles.breakdown}`}>
-        <div className="site-container">
-          <div>
-            <h2>The Dashboard in Numbers</h2>
-            <p>In 2024, the dashboard was the third most visited page on StudentAid.gov.</p>
-          </div>
-          <dl>
-            <div><dt>Annual visits</dt><dd>175 million</dd></div>
-            <div><dt>Average time on page</dt><dd>43 seconds</dd></div>
-            <div><dt>Rank by visits</dt><dd>3rd</dd></div>
-            <div><dt>Unique visitors</dt><dd>59 million</dd></div>
-          </dl>
-        </div>
-      </section>
+      <CaseStudyNumbers
+        title="StudentAid.gov"
+        colors={["#ffcb72", "#f5ac45", "#ffdf96"]}
+        resultsHref="#final-designs"
+        metrics={[
+          { label: "Dashboard visits", value: 175000000, suffix: "+" },
+          { label: "Time on page", value: 43, suffix: "s", spoken: "43 seconds" },
+          { label: "Rank by visits", value: 3, suffix: "rd" },
+          { label: "Unique visitors", value: 59000000 },
+        ]}
+      />
 
       <section id="research" className={study.chapter}>
         <header>

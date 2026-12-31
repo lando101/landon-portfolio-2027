@@ -13,7 +13,11 @@ export function ButtonMagnet({ children }: { children: ReactNode }) {
   );
 }
 
-export function ContactButton({ label }: { label: string }) {
+export function ContactButton({ label, className = "", onClick }: {
+  label: string;
+  className?: string;
+  onClick?: () => void;
+}) {
   return (
     <ButtonMagnet>
       <BorderGlow
@@ -26,7 +30,7 @@ export function ContactButton({ label }: { label: string }) {
         glowIntensity={0.8}
         colors={["#34d399", "#a7f3d0", "#0f766e"]}
       >
-        <a href="https://landonux.com/contact-me" className={styles.primary}>
+        <a href="https://landonux.com/contact-me" className={`${styles.primary} ${className}`.trim()} onClick={onClick}>
           <ShinyText
             text={label}
             className={styles.primaryText}

@@ -107,46 +107,86 @@
 }
 
 .metrics {
+  max-width: 880px;
   position: relative;
   isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--site-content-spacing);
+  text-align: center;
+  overflow: hidden;
   background: #fafafa;
   padding-block: var(--site-section-spacing);
+  padding-inline: clamp(12px, 3vw, 32px);
+  border: 1px solid #e4e4e7;
+  border-radius: 24px;
 }
 
-.metrics img {
-  object-fit: cover;
+.heatwave {
+  position: absolute;
+  inset: 0;
   z-index: -1;
-  opacity: 0.33;
-  mask-image: radial-gradient(ellipse 75% 52% at right, black, transparent);
+  pointer-events: none;
+  opacity: 0.39;
 }
 
-.metrics > div, .metrics dl {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: center;
+@media (prefers-reduced-motion: reduce) {
+  .heatwave {
+    display: none;
+  }
 }
 
-.metrics h2, .chapter > header h2 {
-  font-size: var(--site-heading-size);
+.study .metrics h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.75rem, 3.3vw, 2.75rem);
   font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .metrics dl {
-  text-align: center;
-  font-size: 15px;
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 12px;
+  font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.1875rem);
+  line-height: 1.4;
 }
 
 .metrics dl div {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 .metrics dd {
   color: #27272a;
   font-weight: 600;
-  font-size: clamp(24px, 2.3vw, 32px);
-  line-height: 1.3;
+  font-size: clamp(2rem, 4.75vw, 3rem);
+  line-height: 1.1;
+}
+
+.resultsLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: #27272a;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.resultsLink:hover {
+  background: var(--quote-credit, var(--color-accent));
+}
+
+.chapter > header h2 {
+  font-size: var(--site-heading-size);
+  font-weight: 600;
 }
 
 .analyticsMetrics {
@@ -431,8 +471,11 @@
 }
 
 @media (width < 810px) {
-  .metrics > div {
-    grid-template-columns: 1fr;
-    text-align: center;
+  .metrics dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metrics dd {
+    font-size: clamp(2rem, 9vw, 3rem);
   }
 }

@@ -1,28 +1,8 @@
 import Link from "next/link";
+import { clearances, clients, employment, type ExperienceEntry } from "@/content/experience";
 import { ProjectSectionHeading } from "./project-section-heading";
 import AnimatedContent from "./react-bits/AnimatedContent";
 import styles from "./experience.module.css";
-
-const clearances = [
-  { name: "Top Secret with SCI Eligibility", detail: "Active / DoD-sponsored / Summer 2023 reinvestigation" },
-  { name: "Public Trust", detail: "Active / ED-sponsored / Winter 2023 investigation" },
-];
-
-const employment = [
-  { period: "2022–Present", name: "Deloitte Digital", detail: "Studio Senior" },
-  { period: "2018–2022", name: "Booz Allen Hamilton", detail: "Staff Technologist" },
-  { period: "May–Aug 2017", name: "NGA", detail: "Web Design Internship" },
-];
-
-const clients = [
-  { period: "2025–Present", name: "FDIC", detail: "Lead UX Designer and Front-End Engineer" },
-  { period: "2022–2025", name: "Department of Education / FSA", detail: "Lead UX Interaction Designer" },
-  { period: "2022", name: "State of Texas", detail: "Front-End Developer" },
-  { period: "2022", name: "U.S. Army", detail: "UX Designer" },
-  { period: "2021–2022", name: "Booz Allen Hamilton", detail: "Lead UX Designer" },
-  { period: "2020–2021", name: "DIA", detail: "Lead UX Designer" },
-  { period: "2018–2020", name: "FBI / DOJ", detail: "Lead UX Designer" },
-];
 
 function GroupHeading({ id, title }: { id: string; title: string }) {
   return (
@@ -40,7 +20,7 @@ function GroupHeading({ id, title }: { id: string; title: string }) {
 function HistoryGroup({ id, title, entries }: {
   id: string;
   title: string;
-  entries: typeof employment;
+  entries: ExperienceEntry[];
 }) {
   return (
     <section aria-labelledby={id}>

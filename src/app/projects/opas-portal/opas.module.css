@@ -12,10 +12,6 @@
   font-weight: 600;
 }
 
-.opas .numbers {
-  background: radial-gradient(101% 50% at 106.7% 50%, #efbba9, #fae8e1 30%, #fafafa 83%);
-}
-
 .rename {
   display: flex;
   align-items: center;

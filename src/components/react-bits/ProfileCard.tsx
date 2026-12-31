@@ -371,7 +371,7 @@ const ProfileCard = ({
               alt={name ? `Portrait of ${name}` : ''}
               width={800}
               height={800}
-              sizes="(min-width: 1050px) 315px, (min-width: 810px) calc(32vw - 20px), 1px"
+              sizes="(min-width: 1050px) 540px, (min-width: 768px) calc(53.13vw - 13px), 1px"
               draggable={false}
             />
           )}

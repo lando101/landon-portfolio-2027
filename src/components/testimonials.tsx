@@ -35,7 +35,7 @@ const columns: Testimonial[][] = [
     {
       id: "lyric",
       name: "Lyric Ayers",
-      role: "Senior UX Designer at Deloitte Digital",
+      role: "Senior UX Designer at Deloitte",
       quote: <>Landon is an exceptionally talented UX leader and collaborative teammate. He <strong>leads with confidence, consistently bringing fresh, innovative ideas to his work.</strong> His enthusiasm for learning about the latest industry trends and his willingness to experiment within his team drive successful client outcomes. <strong>I&apos;ve seen Landon thrive leading discovery workshops,</strong> whipping up quick wireframes for ideation sessions, and fostering a close-knit team. He&apos;s an incredible designer to learn from and work with.</>,
     },
     {

@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  redirects() {
+    return [{ source: "/about-me", destination: "/about", permanent: true }];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

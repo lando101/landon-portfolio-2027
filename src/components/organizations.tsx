@@ -19,16 +19,16 @@ type Tab = (typeof tabs)[number]["id"];
 const sectorItems = tabs.map(({ label }) => ({ label }));
 
 const organizations = [
-  { name: "Booz Allen", logo: "booz-allen", href: "https://www.boozallen.com/", sector: "private" },
+  { name: "Federal Deposit Insurance Corporation", acronym: "FDIC", logo: "fdic", href: "https://www.fdic.gov/", sector: "government" },
+  { name: "Federal Student Aid", acronym: "FSA", logo: "federal-student-aid", href: "https://studentaid.gov/", sector: "government" },
+  { name: "U.S. Department of Education", acronym: "ED", logo: "education", href: "https://www.ed.gov/", sector: "government" },
   { name: "Federal Bureau of Investigation", acronym: "FBI", logo: "fbi", href: "https://www.fbi.gov/", sector: "government" },
   { name: "U.S. Department of Justice", acronym: "DOJ", logo: "justice", href: "https://www.justice.gov/", sector: "government" },
   { name: "U.S. Army", logo: "army", href: "https://www.army.mil/", sector: "government" },
-  { name: "National Geospatial-Intelligence Agency", acronym: "NGA", logo: "nga", href: "https://www.nga.mil/", sector: "government" },
   { name: "Defense Intelligence Agency", acronym: "DIA", logo: "dia", href: "https://www.dia.mil/", sector: "government" },
-  { name: "Federal Student Aid", acronym: "FSA", logo: "federal-student-aid", href: "https://studentaid.gov/", sector: "government" },
-  { name: "U.S. Department of Education", acronym: "ED", logo: "education", href: "https://www.ed.gov/", sector: "government" },
-  { name: "Federal Deposit Insurance Corporation", acronym: "FDIC", logo: "fdic", href: "https://www.fdic.gov/", sector: "government" },
+  { name: "National Geospatial-Intelligence Agency", acronym: "NGA", logo: "nga", href: "https://www.nga.mil/", sector: "government" },
   { name: "Deloitte", logo: "deloitte", href: "https://www.deloitte.com/us/en.html", sector: "private" },
+  { name: "Booz Allen", logo: "booz-allen", href: "https://www.boozallen.com/", sector: "private" },
 ];
 
 export function Organizations() {

@@ -11,6 +11,7 @@ import { RelatedCaseStudies } from "@/components/related-case-studies";
 import { projects, projectUnlockHref } from "@/content/projects";
 import { isUnlocked } from "@/lib/auth";
 import { Artwork, Gallery, InterviewQuote, ScreenLens } from "../case-study-media";
+import { CaseStudyNumbers } from "../case-study-numbers";
 import study from "../case-study.module.css";
 import figma from "../images/figma-mark.png";
 import vscode from "../images/vscode.png";
@@ -127,20 +128,16 @@ export default async function OpasPortalPage() {
         </ol>
       </CaseStudyOverview>
 
-      <section className={`${study.metrics} ${styles.numbers}`}>
-        <div className="site-container">
-          <div>
-            <h2>OPAS by the Numbers</h2>
-            <p>Employees used one portal to start and track requests across more than a dozen applications.</p>
-          </div>
-          <dl>
-            <div><dt>Total users</dt><dd>30,000+</dd></div>
-            <div><dt>Daily users</dt><dd>5,000+</dd></div>
-            <div><dt>Workflows</dt><dd>30+</dd></div>
-            <div><dt>Applications</dt><dd>15+</dd></div>
-          </dl>
-        </div>
-      </section>
+      <CaseStudyNumbers
+        title="OPAS"
+        colors={["#efa486", "#f49a74", "#ffdaa4"]}
+        metrics={[
+          { label: "Total users", value: 30000, suffix: "+" },
+          { label: "Daily users", value: 5000, suffix: "+" },
+          { label: "Workflows", value: 30, suffix: "+" },
+          { label: "Applications", value: 15, suffix: "+" },
+        ]}
+      />
 
       <section id="discovery" className={study.chapter}>
         <header>

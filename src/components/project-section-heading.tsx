@@ -20,7 +20,7 @@ export function ProjectSectionHeading({
   className: string;
   text: string;
   ariaLabel?: string;
-  slashesClassName: string;
+  slashesClassName?: string;
   plusClassName?: string;
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -46,9 +46,11 @@ export function ProjectSectionHeading({
         }
 
         const revealed = Math.floor(text.length * elapsed / duration);
-        setScrambled(text.replace(/[A-Z]/g, (letter, index: number) =>
-          index < revealed ? letter : glyphs[Math.floor(Math.random() * glyphs.length)],
-        ));
+        setScrambled(text.replace(/[A-Za-z]/g, (letter, index: number) => {
+          if (index < revealed) return letter;
+          const glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
+          return letter === letter.toLowerCase() ? glyph.toLowerCase() : glyph;
+        }));
       };
 
       timer = window.setInterval(update, frameInterval);
@@ -76,7 +78,7 @@ export function ProjectSectionHeading({
   return (
     <Heading ref={headingRef} id={id} className={className} aria-label={ariaLabel}>
       <span aria-hidden="true">
-        {lead}<span className={slashesClassName}>{slashes}</span>{category}
+        {lead}{slashes && <span className={slashesClassName}>{slashes}</span>}{category}
         {plus && <span className={plusClassName}>{plus}</span>}{detail}
       </span>
     </Heading>

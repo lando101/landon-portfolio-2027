@@ -41,14 +41,9 @@
   text-transform: uppercase;
 }
 
+.mobilePortrait,
 .extendedRole {
   display: none;
-}
-
-@media (min-width: 768px) {
-  .extendedRole {
-    display: inline;
-  }
 }
 
 .headline {
@@ -115,9 +110,59 @@
 }
 
 @media (width < 810px) {
+  .hero .ascii:global(.gradient-ascii-container) {
+    opacity: 0.44;
+  }
+}
+
+@media (width < 768px) {
   .inner {
     flex-direction: column;
     align-items: center;
+  }
+
+  .eyebrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .mobilePortrait {
+    display: block;
+    flex: none;
+    width: 76px;
+    height: 76px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #191919;
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 60%), 0 5px 14px rgb(0 0 0 / 10%);
+  }
+
+  .mobilePortrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transform-origin: 42% 43%;
+    scale: 2.02;
+  }
+
+  .name {
+    display: block;
+    color: #27272a;
+    font-family: var(--font-funnel-sans);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .headline {
+    margin-top: 24px;
   }
 
   .portrait:global(.profile-card) {
@@ -130,14 +175,10 @@
   }
 }
 
-@media (min-width: 810px) {
-  .ascii:global(.gradient-ascii-container) {
-    opacity: 0.78;
-  }
-
+@media (min-width: 768px) {
   .inner {
     align-items: center;
-    gap: clamp(32px, 17.6px + 3.69vw, 72px);
+    gap: 32px;
   }
 
   .copy {
@@ -158,5 +199,29 @@
 
   .portrait:global(.profile-card) {
     width: 100%;
+  }
+
+  .portrait :global(.profile-card__photo) {
+    object-position: center top;
+    transform-origin: 42% 35%;
+    scale: 1.65;
+  }
+
+  .portrait :global(.profile-card__scrim) {
+    background: linear-gradient(to top, rgb(15 15 17 / 85%), rgb(15 15 17 / 56%) 19%, transparent 44%);
+  }
+}
+
+@media (min-width: 810px) {
+  .ascii:global(.gradient-ascii-container) {
+    opacity: 0.78;
+  }
+
+  .extendedRole {
+    display: inline;
+  }
+
+  .inner {
+    gap: clamp(32px, 17.6px + 3.69vw, 72px);
   }
 }

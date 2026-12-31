@@ -1,8 +1,8 @@
-import { EnvelopeSimpleIcon, GithubLogoIcon, LinkedinLogoIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/content/projects";
-import { contactEmail, siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site";
+import { siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site";
 import { ProjectCard } from "@/components/project-card";
 import { Certifications } from "@/components/certifications";
 import { ButtonMagnet, ContactButton } from "@/components/contact-button";
@@ -13,15 +13,17 @@ import { PersonalProjects } from "@/components/personal-projects";
 import { Testimonials } from "@/components/testimonials";
 import { ProjectSectionHeading } from "@/components/project-section-heading";
 import AnimatedContent from "@/components/react-bits/AnimatedContent";
-import GradientASCII from "@/components/react-bits/GradientASCII";
 import ProfileCard from "@/components/react-bits/ProfileCard";
 import ScrollStack, { ScrollStackItem } from "@/components/react-bits/ScrollStack";
 import TextType from "@/components/react-bits/TextType";
 import buttonStyles from "@/components/cta-buttons.module.css";
+import { HeroBackdrop } from "./hero-backdrop";
+import { SocialLinks } from "./social-links";
 import styles from "./hero.module.css";
 import projectStyles from "./home-projects.module.css";
 
 const heroHeadline = "Rethinking Government Software.";
+const heroPortrait = "/landon-hero-1196-4.png";
 const socialPreview = {
   url: "/opengraph-image.png",
   width: 1200,
@@ -72,29 +74,7 @@ const structuredData = {
 };
 
 export default function Home() {
-  const socialLinks = (
-    <div className={styles.socials}>
-      <a
-        href="https://www.linkedin.com/in/4921117/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Landon Messmer on LinkedIn (opens in a new tab)"
-      >
-        <LinkedinLogoIcon aria-hidden size={20} weight="regular" />
-      </a>
-      <a
-        href="https://github.com/lando101"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Landon Messmer on GitHub (opens in a new tab)"
-      >
-        <GithubLogoIcon aria-hidden size={20} weight="regular" />
-      </a>
-      <a href={`mailto:${contactEmail}`} aria-label="Email Landon Messmer">
-        <EnvelopeSimpleIcon aria-hidden size={20} weight="regular" />
-      </a>
-    </div>
-  );
+  const socialLinks = <SocialLinks />;
 
   return (
     <>
@@ -103,27 +83,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
       <section className={styles.hero} aria-labelledby="home-hero-title">
-        <div className={styles.backdrop} aria-hidden="true">
-          <GradientASCII
-            className={styles.ascii}
-            colors={["#769b8c", "#9bc9af", "#b7ddcf", "#d4ebef"]}
-            cellSize={18}
-            density={0.76}
-            glyphOpacity={0.74}
-            gradientOpacity={0.48}
-            softness={0.72}
-            flow={0.9}
-            speed={1.05}
-            flicker={0.1}
-            glow={0}
-            grain={0}
-            mouseInteraction={false}
-            clickEffect="none"
-            intro
-            lightMode
-            dpr={1}
-          />
-        </div>
+        <HeroBackdrop />
         <div className={`site-container ${styles.inner}`}>
           <div className={styles.copy}>
             <AnimatedContent
@@ -135,7 +95,14 @@ export default function Home() {
               once
             >
               <p className={`${styles.eyebrow} font-jetbrains`}>
-                Landon Messmer <span className="text-accent">{"//"}</span> Lead UX Designer<span className={styles.extendedRole}> &amp; Front-End Engineer</span>
+                <span className={styles.mobilePortrait}>
+                  <Image src={heroPortrait} alt="" width={76} height={76} sizes="154px" />
+                </span>
+                <span>
+                  <span className={styles.name}>Landon Messmer</span>{" "}
+                  <span className="hidden text-accent md:inline" aria-hidden="true">{"//"}</span>{" "}
+                  Lead UX Designer<span className={styles.extendedRole}> &amp; Front-End Engineer</span>
+                </span>
               </p>
               <h1 id="home-hero-title" className={`${styles.headline} font-display`} aria-label={heroHeadline}>
                 <span className={styles.headlineFallback} aria-hidden="true">{heroHeadline}</span>
@@ -186,18 +153,18 @@ export default function Home() {
             once
           >
             <ProfileCard
-              avatarUrl="/landon-portrait-cutout.png"
+              avatarUrl={heroPortrait}
               iconUrl="/profile-icon-pattern.png"
               backdropColor="#181818"
               name="Landon Messmer"
               title="Lead UX Designer @ Deloitte"
               theme="light"
               radius={18}
-              holo={0.5}
-              glare={0.3}
-              tiltStrength={8}
-              parallax={6}
-              intro={false}
+              holo={0.85}
+              glare={0.2}
+              tiltStrength={10}
+              parallax={10}
+              intro={true}
               showUserInfo={false}
               footer={socialLinks}
               className={`${styles.portrait} font-funnel`}

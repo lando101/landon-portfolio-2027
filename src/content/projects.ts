@@ -5,6 +5,7 @@ export const caseStudyPasscodesEnabled =
 export type Project = {
   slug: string;
   title: string;
+  navDescription: string;
   registered?: boolean;
   client: string;
   tagline: string;
@@ -19,6 +20,7 @@ export const projects: Project[] = [
   {
     slug: "aidan",
     title: "Aidan",
+    navDescription: "Federal Student Aid chatbot",
     registered: true,
     client: "StudentAid.gov Project",
     tagline:
@@ -31,6 +33,7 @@ export const projects: Project[] = [
   {
     slug: "sa-gov",
     title: "StudentAid.gov",
+    navDescription: "Financial aid dashboard",
     client: "StudentAid.gov Project",
     tagline:
       "More than 40 million people use the dashboard to check their financial aid, track applications, and manage loans.",
@@ -43,6 +46,7 @@ export const projects: Project[] = [
   {
     slug: "global-relight",
     title: "Global4Sight",
+    navDescription: "Intelligence research tool",
     registered: true,
     client: "Booz Allen Project",
     tagline:
@@ -56,6 +60,7 @@ export const projects: Project[] = [
   {
     slug: "opas-portal",
     title: "OPAS Portal",
+    navDescription: "Workflow automation for DOJ",
     client: "U.S. Government Project",
     tagline:
       "This Department of Justice application supports more than 30 workflows for over 5,000 daily users.",
@@ -68,6 +73,7 @@ export const projects: Project[] = [
   {
     slug: "confloe",
     title: "Coinfloe",
+    navDescription: "Digital asset tracker",
     client: "A Digital Asset Project",
     tagline:
       "Coinfloe brings data from several services into one dashboard for people new to cryptocurrency.",

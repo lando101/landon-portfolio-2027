@@ -22,10 +22,6 @@
   font-weight: 600;
 }
 
-.dashboard .breakdown {
-  background: radial-gradient(101% 50% at 106.7% 50%, #ffde8a, #ffecc4 29.4%, #fafafa 82.8%);
-}
-
 .dashboard > section > header > svg {
   color: #b88400;
   background: #ffecc4;

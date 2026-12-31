@@ -10,7 +10,7 @@ export type AnimatedContentWipe = 'none' | 'up' | 'down' | 'left' | 'right' | 'c
 export type AnimatedContentStaggerFrom = 'start' | 'end' | 'center' | 'edges' | 'random';
 
 export interface AnimatedContentProps extends Omit<HTMLAttributes<HTMLElement>, 'onAnimationStart'> {
-  as?: 'div' | 'ul';
+  as?: 'div' | 'ul' | 'li';
   children?: ReactNode;
   container?: Element | string | null;
   distance?: number;

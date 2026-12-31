@@ -1,75 +1,212 @@
 "use client";
 
-import { ListIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, CaretDownIcon, ListIcon, XIcon } from "@phosphor-icons/react";
+import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { SocialLinks } from "@/app/social-links";
 import { projectPath, projects } from "@/content/projects";
 import { contactEmail } from "@/lib/site";
-import GlideSelect from "./react-bits/GlideSelect";
+import { ContactButton } from "./contact-button";
+import { SiteWordmark } from "./site-wordmark";
+import styles from "./nav.module.css";
 
-const featured = projects
-  .filter((project) => project.featured)
-  .map(({ slug, title }) => ({ value: projectPath(slug), label: title }));
+const desktopQuery = "(min-width: 768px)";
+const projectLinks = [
+  ...projects.filter((project) => project.featured).map((project) => ({
+    href: projectPath(project.slug),
+    title: project.title,
+    description: project.navDescription,
+    prefetch: project.protected ? false : undefined,
+  })),
+  { href: "/#work", title: "All projects", description: "Browse all case studies", prefetch: undefined },
+];
 
-const navLinkClass =
-  "font-funnel text-base font-medium text-black transition hover:text-[#0088ff]";
+type LinkProps = { pathname: string; onNavigate: () => void };
 
-const mobileLinkClass =
-  "block rounded-md px-2.5 py-1.5 font-funnel text-base font-medium text-black transition hover:bg-black/[0.04]";
+function ProjectLinks({ pathname, onNavigate }: LinkProps) {
+  return (
+    <div className={styles.panel}>
+      <ul className={styles.grid} role="list">
+        {projectLinks.map(({ href, title, description, prefetch }) => (
+          <li key={href}>
+            <Link
+              className={styles.project}
+              href={href}
+              prefetch={prefetch}
+              aria-current={pathname === href ? "page" : undefined}
+              onClick={onNavigate}
+            >
+              <span>{title}</span>
+              <span className={styles.description}>{description}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Link className={styles.feature} href="/#personal-projects" onClick={onNavigate}>
+        <div className={styles.cover}>
+          <Image src="/personal-projects/puerto-rico.webp" alt="" fill sizes="240px" />
+        </div>
+        <span>Personal projects</span>
+        <span className={styles.description}>Travel films and UI concepts</span>
+        <span className={styles.action}>
+          Explore projects <ArrowRightIcon aria-hidden size={16} weight="bold" />
+        </span>
+      </Link>
+    </div>
+  );
+}
 
-function ProjectSelect({
-  mobile = false,
-  onNavigate,
-}: {
-  mobile?: boolean;
-  onNavigate?: () => void;
-}) {
-  const router = useRouter();
+function DirectLinks({ pathname, onNavigate }: LinkProps) {
+  return (
+    <>
+      <Link
+        href="/about"
+        aria-current={pathname === "/about" ? "page" : undefined}
+        className={styles.item}
+        onClick={onNavigate}
+      >
+        About me
+      </Link>
+      <a href={`mailto:${contactEmail}`} className={styles.item} onClick={onNavigate}>
+        Contact
+      </a>
+    </>
+  );
+}
+
+function MobileMenu({ pathname }: { pathname: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const [projectsOpen, setProjectsOpen] = useState(false);
+
+  async function dismiss() {
+    const drawer = dialog.current;
+    if (!drawer?.open || drawer.dataset.closing) return;
+
+    // Keep the native modal and its backdrop alive until the exit finishes.
+    drawer.dataset.closing = "true";
+    await Promise.allSettled(drawer.getAnimations().map((animation) => animation.finished));
+    drawer.close();
+    delete drawer.dataset.closing;
+  }
+
+  useEffect(() => {
+    void dismiss();
+  }, [pathname]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia(desktopQuery);
+    desktop.addEventListener("change", dismiss);
+    return () => desktop.removeEventListener("change", dismiss);
+  }, []);
 
   return (
-    <GlideSelect
-      options={featured}
-      value=""
-      placeholder="Projects"
-      ariaLabel="Projects"
-      size={mobile ? "lg" : "md"}
-      menuWidth={224}
-      radius={14}
-      surfaceColor="#ffffff"
-      highlightColor="#edf6f0"
-      accentColor="#1e7a55"
-      textColor="#27272a"
-      className="font-funnel"
-      onChange={(href) => {
-        onNavigate?.();
-        router.push(href);
-      }}
-    />
+    <>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        aria-controls="mobile-navigation"
+        aria-label="Open menu"
+        className={styles.toggle}
+        onClick={() => {
+          setOpen(true);
+          dialog.current?.showModal();
+        }}
+      >
+        <ListIcon aria-hidden size={24} />
+      </button>
+      <dialog
+        id="mobile-navigation"
+        ref={dialog}
+        className={styles.drawer}
+        aria-label="Main navigation"
+        onCancel={(event) => {
+          event.preventDefault();
+          void dismiss();
+        }}
+        onClose={() => {
+          setOpen(false);
+          setProjectsOpen(false);
+        }}
+      >
+        <div className={styles.bar}>
+          <SiteWordmark onClick={dismiss} />
+          <button type="button" aria-label="Close menu" className={styles.toggle} onClick={dismiss} autoFocus>
+            <XIcon aria-hidden size={23} />
+          </button>
+        </div>
+        {open && (
+          <div className={styles.drawerBody}>
+            <div className={styles.accordion}>
+              <button
+                type="button"
+                className={styles.item}
+                aria-expanded={projectsOpen}
+                aria-controls="mobile-projects"
+                onClick={() => setProjectsOpen(!projectsOpen)}
+              >
+                Projects <CaretDownIcon aria-hidden size={16} weight="bold" />
+              </button>
+              <div id="mobile-projects" hidden={!projectsOpen}>
+                <ProjectLinks pathname={pathname} onNavigate={dismiss} />
+              </div>
+            </div>
+            <DirectLinks pathname={pathname} onNavigate={dismiss} />
+            <div className={styles.drawerActions}>
+              <ContactButton label="Let's build together" className={styles.drawerCta} onClick={dismiss} />
+              <SocialLinks className={styles.drawerSocials} onClick={dismiss} />
+            </div>
+          </div>
+        )}
+      </dialog>
+    </>
   );
 }
 
 export function Nav() {
   const pathname = usePathname();
-  return <NavMenu key={pathname} pathname={pathname} />;
+  return (
+    <nav className={`${styles.nav} font-funnel`} aria-label="Main navigation">
+      <MobileMenu pathname={pathname} />
+      <DesktopMenu key={pathname} pathname={pathname} />
+    </nav>
+  );
 }
 
-function NavMenu({ pathname }: { pathname: string }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
+function DesktopMenu({ pathname }: { pathname: string }) {
+  const [projectsOpen, setProjectsOpen] = useState<"hover" | "click" | null>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const projectsRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<number | undefined>(undefined);
+
+  function closeProjects() {
+    window.clearTimeout(closeTimer.current);
+    setProjectsOpen(null);
+  }
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    const desktop = window.matchMedia(desktopQuery);
+    desktop.addEventListener("change", closeProjects);
+    return () => {
+      desktop.removeEventListener("change", closeProjects);
+      window.clearTimeout(closeTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!projectsOpen) return;
 
     const onPointerDown = (event: PointerEvent) => {
-      if (!navRef.current?.contains(event.target as Node)) setMobileOpen(false);
+      if (!navRef.current?.contains(event.target as Node)) closeProjects();
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !event.defaultPrevented) {
-        setMobileOpen(false);
-        toggleRef.current?.focus();
-      }
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      closeProjects();
+      if (panelRef.current?.contains(document.activeElement)) projectsRef.current?.focus();
     };
 
     document.addEventListener("pointerdown", onPointerDown);
@@ -78,55 +215,47 @@ function NavMenu({ pathname }: { pathname: string }) {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [mobileOpen]);
+  }, [projectsOpen]);
 
   return (
-    <nav ref={navRef} aria-label="Main navigation" className="relative flex items-center">
-      <div className="hidden items-center gap-5 md:flex">
-        <ProjectSelect />
-        <Link
-          href="/about"
-          aria-current={pathname === "/about" ? "page" : undefined}
-          className={navLinkClass}
-        >
-          About me
-        </Link>
-        <a href={`mailto:${contactEmail}`} className={navLinkClass}>
-          Contact
-        </a>
-      </div>
-
-      <button
-        ref={toggleRef}
-        type="button"
-        aria-expanded={mobileOpen}
-        aria-controls={mobileOpen ? "mobile-navigation" : undefined}
-        aria-label={mobileOpen ? "Close menu" : "Open menu"}
-        onClick={() => setMobileOpen((open) => !open)}
-        className="grid size-10 place-items-center text-muted md:hidden"
+    <div ref={navRef} className={styles.links}>
+      <div
+        onPointerEnter={(event) => {
+          if (event.pointerType !== "mouse") return;
+          window.clearTimeout(closeTimer.current);
+          setProjectsOpen((mode) => mode ?? "hover");
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType !== "mouse") return;
+          closeTimer.current = window.setTimeout(() => {
+            if (!panelRef.current?.matches(":focus-within")) setProjectsOpen(null);
+          }, 160);
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) closeProjects();
+        }}
       >
-        {mobileOpen ? <XIcon aria-hidden size={24} /> : <ListIcon aria-hidden size={24} />}
-      </button>
-      {mobileOpen && (
-        <div
-          id="mobile-navigation"
-          className="absolute right-0 top-full mt-2 grid w-64 justify-items-stretch rounded-[15px] bg-white p-3 shadow-[0_0_0_1px_rgba(0,0,0,0.06)] md:hidden"
+        <button
+          ref={projectsRef}
+          type="button"
+          aria-expanded={!!projectsOpen}
+          aria-controls="project-links"
+          className={styles.item}
+          onClick={() => setProjectsOpen((mode) => mode === "click" ? null : "click")}
+          onKeyDown={(event) => {
+            if (event.key !== "ArrowDown") return;
+            event.preventDefault();
+            setProjectsOpen("click");
+            requestAnimationFrame(() => panelRef.current?.querySelector("a")?.focus());
+          }}
         >
-          <div className="justify-self-start">
-            <ProjectSelect mobile onNavigate={() => setMobileOpen(false)} />
-          </div>
-          <Link
-            href="/about"
-            aria-current={pathname === "/about" ? "page" : undefined}
-            className={mobileLinkClass}
-          >
-            About me
-          </Link>
-          <a href={`mailto:${contactEmail}`} className={mobileLinkClass}>
-            Contact
-          </a>
+          Projects <CaretDownIcon aria-hidden size={14} weight="bold" />
+        </button>
+        <div id="project-links" ref={panelRef} className={styles.dropdown} hidden={!projectsOpen}>
+          <ProjectLinks pathname={pathname} onNavigate={closeProjects} />
         </div>
-      )}
-    </nav>
+      </div>
+      <DirectLinks pathname={pathname} onNavigate={closeProjects} />
+    </div>
   );
 }

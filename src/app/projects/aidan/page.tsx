@@ -7,6 +7,7 @@ import { ContentDisclosure } from "@/components/testimonial-disclosure";
 import { projects } from "@/content/projects";
 import { HighlightsJourneyMaps } from "../journey-maps";
 import { Artwork } from "../case-study-media";
+import { CaseStudyNumbers } from "../case-study-numbers";
 import fafsa from "./images/map1.png";
 import loans from "./images/map2.png";
 import repayment from "./images/map3.png";
@@ -19,7 +20,6 @@ import invision from "../images/invision.png";
 import medallia from "../images/medallia.png";
 import analytics from "../images/analytics.png";
 import codepen from "./images/codepen.png";
-import stats from "../images/stats.webp";
 import market from "./images/market.png";
 import panel from "./images/panel.png";
 import feedback from "./images/feedback.png";
@@ -59,13 +59,6 @@ const team = [
   { Icon: HardHatIcon, color: "#976215", label: "1 product owner" },
   { Icon: ChartBarIcon, color: "#425dab", label: "3 analysts" },
   { Icon: TargetIcon, color: "#137074", label: "1 scrum master" },
-];
-
-const metrics = [
-  ["10–12K", "Daily sessions"],
-  ["20–29", "Top age range"],
-  ["2.24", "Messages per session"],
-  ["55%", "Users signed out"],
 ];
 
 export default function AidanPage() {
@@ -121,17 +114,16 @@ export default function AidanPage() {
         </ol>
       </CaseStudyOverview>
 
-      <section className={styles.metrics}>
-        <Image src={stats} fill sizes="100vw" alt="" />
-        <div className="site-container">
-          <h2>Aidan by the numbers.</h2>
-          <dl>
-            {metrics.map(([value, label]) => (
-              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <CaseStudyNumbers
+        title="Aidan"
+        colors={["#80cdb3", "#54b99a", "#bfecc8"]}
+        metrics={[
+          { label: "Daily sessions", value: 10000, suffix: "+" },
+          { label: "Top age range", value: "20–29", spoken: "20 to 29" },
+          { label: "Messages per session", value: 2.24 },
+          { label: "Users signed out", value: 55, suffix: "%" },
+        ]}
+      />
 
       <section id="research" className={styles.chapter}>
         <header>
